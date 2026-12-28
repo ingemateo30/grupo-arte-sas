@@ -3,7 +3,6 @@ import Link from "next/link";
 import Navbar from "@/component/navbar";
 import Hero from "@/component/hero";
 import Servicios from "@/component/servicios";
-import SuCelular from "@/component/suCelular";
 import Ruta from "@/component/ruta";
 import Maneje from "@/component/maneje";
 import Avisos from "@/component/avisos";
@@ -20,7 +19,6 @@ export default function Home() {
       <main>
         <Hero />
         <Servicios />
-        <SuCelular />
         <Ruta />
         <Maneje />
         <Cargas />

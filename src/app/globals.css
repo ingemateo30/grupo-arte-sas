@@ -33,7 +33,7 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
 h3 { font-size: 1.6rem; }
 p { max-width: 58ch; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
-.hero :focus-visible, .ruta :focus-visible, .cotizar :focus-visible, .folleto :focus-visible, .carpa :focus-visible, .visor :focus-visible, .pie :focus-visible, .ventana :focus-visible, .su-celular :focus-visible, .maneje-mandos :focus-visible { outline-color: #fff; }
+.hero :focus-visible, .ruta :focus-visible, .cotizar :focus-visible, .folleto :focus-visible, .carpa :focus-visible, .visor :focus-visible, .pie :focus-visible, .ventana :focus-visible, .maneje-mandos :focus-visible { outline-color: #fff; }
 
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border: 2px solid transparent; border-radius: 99px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
 .rojo { background: var(--rojo); color: #fff; }
@@ -130,28 +130,10 @@ p { max-width: 58ch; text-wrap: pretty; }
 .avisos { position: fixed; z-index: 60; top: calc(var(--nav) + 16px); right: 20px; width: min(410px, calc(100vw - 28px)); pointer-events: none; }
 .aviso-celular { position: relative; padding: 16px 46px 16px 78px; border-radius: 24px; background: #fff; color: var(--tinta); font-size: 1.05rem; line-height: 1.35; box-shadow: 0 18px 50px rgb(8 43 64 / .5); pointer-events: auto; animation: caer .55s cubic-bezier(.2, 1.2, .4, 1) both; }
 .aviso-celular svg { position: absolute; left: 16px; top: 18px; width: 46px; height: 46px; border-radius: 11px; background: var(--azul); }
-.aviso-celular strong { display: block; }
-.aviso-celular .aviso-estado, .aviso-celular a { display: block; margin-top: 7px; font-weight: 600; color: var(--azul); }
-.aviso-celular a { text-decoration: underline; text-underline-offset: 4px; }
+.aviso-quien { font-size: .95rem; color: #51626d; }
+.aviso-quien strong { margin-right: 6px; font-size: 1.05rem; color: var(--tinta); }
 .aviso-celular button { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 @keyframes caer { from { transform: translateY(-160%); } }
-
-/* Su celular: la línea roja del logo, entre lo blanco y lo azul */
-.su-celular { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 26px 6vw; padding: clamp(34px, 4vw, 60px) var(--lado); background: var(--rojo); color: #fff; }
-.su-celular h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
-.su-celular p { margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
-.su-celular-campo { display: flex; gap: 8px; padding: 7px; border: 3px solid #fff; border-radius: 99px; }
-.su-celular-campo input { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 0 24px; border-radius: 99px; color: #fff; font: 700 clamp(1.5rem, 2.3vw, 2.2rem)/1 var(--titulos); letter-spacing: .04em; }
-.su-celular-campo input::placeholder { color: #fff; opacity: .62; }
-.su-celular-campo input:focus { outline: none; }
-.su-celular-campo:focus-within { box-shadow: 0 0 0 4px rgb(255 255 255 / .35); }
-.su-celular-campo .boton { min-height: 56px; padding: 0 34px; font-size: 1.15rem; }
-.su-celular label { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 1rem; line-height: 1.4; }
-.su-celular label input { flex: none; width: 22px; height: 22px; accent-color: var(--azul); }
-.su-celular [role="alert"] { font-weight: 600; }
-.su-celular-listo { display: flex; align-items: center; gap: 24px; }
-.su-celular-listo strong { font: 700 clamp(2.2rem, 4.4vw, 4rem)/1.1 var(--titulos); }
-.su-celular-listo button { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 
 /* Maneje usted: la misma vía, pero la mula hace caso */
 .maneje { position: relative; isolation: isolate; height: clamp(600px, calc(100 * var(--vh) - var(--nav)), 860px); background: var(--azul-hondo); color: #fff; overflow: hidden; }
@@ -395,7 +377,6 @@ p { max-width: 58ch; text-wrap: pretty; }
   .maneje-pregunta ul { justify-content: space-between; gap: 0; }
   .maneje-pregunta button { padding: 6px 2px; font-size: .95rem; }
   .maneje-pregunta .senal { width: 66px; height: 66px; }
-  .su-celular { grid-template-columns: minmax(0, 1fr); }
   .ruta-modo { top: auto; right: auto; bottom: 8px; left: var(--lado); min-height: 44px; }
   .pildora { width: min(118px, calc(var(--h) * .18)); height: min(248px, calc(var(--h) * .378)); border-width: 5px; }
   .nosotros, .folleto, .cotizar { grid-template-columns: minmax(0, 1fr); }
