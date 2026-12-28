@@ -33,7 +33,7 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
 h3 { font-size: 1.6rem; }
 p { max-width: 58ch; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
-.hero :focus-visible, .ruta :focus-visible, .cotizar :focus-visible, .folleto :focus-visible, .carpa :focus-visible, .visor :focus-visible, .pie :focus-visible, .ventana :focus-visible { outline-color: #fff; }
+.hero :focus-visible, .ruta :focus-visible, .cotizar :focus-visible, .folleto :focus-visible, .carpa :focus-visible, .visor :focus-visible, .pie :focus-visible, .ventana :focus-visible, .su-celular :focus-visible, .maneje-mandos :focus-visible { outline-color: #fff; }
 
 .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border: 2px solid transparent; border-radius: 99px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
 .rojo { background: var(--rojo); color: #fff; }
@@ -50,7 +50,7 @@ p { max-width: 58ch; text-wrap: pretty; }
 .nav-logo { margin-right: auto; flex: none; }
 .nav-logo img { height: 60px; width: auto; }
 .nav nav { display: flex; gap: 28px; }
-.nav nav a { padding: 10px 0; font-weight: 600; }
+.nav nav a { padding: 10px 0; font-weight: 600; white-space: nowrap; }
 .nav nav a:hover { color: var(--rojo); }
 .nav .boton { min-height: 44px; padding: 0 22px; }
 .nav-menu { display: none; min-height: 44px; font-weight: 600; cursor: pointer; }
@@ -93,7 +93,8 @@ p { max-width: 58ch; text-wrap: pretty; }
 /* Ruta: la línea roja del logo vuelta carretera, sobre curvas de nivel reales */
 .ruta { --h: calc(100 * var(--vh) - var(--nav)); height: 420vh; background: var(--azul); color: #fff; }
 .ruta-fija { position: sticky; top: var(--nav); height: var(--h); overflow: hidden; }
-.ruta h2 { position: absolute; z-index: 2; top: 22px; left: var(--lado); font-size: min(clamp(2.3rem, 4.6vw, 4.4rem), 9.5vh); }
+.ruta-cabeza { position: absolute; z-index: 2; top: 22px; left: var(--lado); display: flex; align-items: center; gap: clamp(24px, 3vw, 56px); }
+.ruta h2 { font-size: min(clamp(2.3rem, 4.6vw, 4.4rem), 9.5vh); }
 .ruta-carril { height: 100%; }
 .ruta-tira { position: relative; height: 100%; aspect-ratio: 4300 / 900; will-change: transform; }
 .ruta-tira::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: calc(var(--h) * 4.7778); height: var(--h); background: var(--curvas) 0 0 / 100% 100%; }
@@ -116,6 +117,58 @@ p { max-width: 58ch; text-wrap: pretty; }
 .ruta.quieta { height: auto; }
 .quieta .ruta-fija { position: relative; top: 0; }
 .quieta .ruta-carril { overflow-x: auto; overflow-y: hidden; }
+
+/* El límite y la velocidad: la señal redonda de la vía y el número en vivo */
+.velocimetro { display: flex; align-items: center; gap: 6px; padding: 5px 22px 5px 5px; border-radius: 99px; background: rgb(4 22 34 / .5); font-weight: 600; white-space: nowrap; transition: background .15s; }
+.velocimetro i { display: grid; place-items: center; width: 58px; height: 58px; border: 8px solid #d3182b; border-radius: 50%; background: #fff; color: #111a20; font: 700 1.35rem/1 var(--titulos); }
+.velocimetro b { min-width: 1.5em; font: 700 2.7rem/1 var(--titulos); text-align: center; font-variant-numeric: tabular-nums; }
+.velocimetro.pasado { background: #d3182b; }
+.velocimetro.pasado i { animation: temblar .18s linear infinite; }
+@keyframes temblar { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+
+/* El aviso, como llega a un celular */
+.avisos { position: fixed; z-index: 60; top: calc(var(--nav) + 16px); right: 20px; width: min(410px, calc(100vw - 28px)); pointer-events: none; }
+.aviso-celular { position: relative; padding: 16px 46px 16px 78px; border-radius: 24px; background: #fff; color: var(--tinta); font-size: 1.05rem; line-height: 1.35; box-shadow: 0 18px 50px rgb(8 43 64 / .5); pointer-events: auto; animation: caer .55s cubic-bezier(.2, 1.2, .4, 1) both; }
+.aviso-celular svg { position: absolute; left: 16px; top: 18px; width: 46px; height: 46px; border-radius: 11px; background: var(--azul); }
+.aviso-celular strong { display: block; }
+.aviso-celular .aviso-estado, .aviso-celular a { display: block; margin-top: 7px; font-weight: 600; color: var(--azul); }
+.aviso-celular a { text-decoration: underline; text-underline-offset: 4px; }
+.aviso-celular button { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+@keyframes caer { from { transform: translateY(-160%); } }
+
+/* Su celular: la línea roja del logo, entre lo blanco y lo azul */
+.su-celular { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 26px 6vw; padding: clamp(34px, 4vw, 60px) var(--lado); background: var(--rojo); color: #fff; }
+.su-celular h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+.su-celular p { margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
+.su-celular-campo { display: flex; gap: 8px; padding: 7px; border: 3px solid #fff; border-radius: 99px; }
+.su-celular-campo input { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 0 24px; border-radius: 99px; color: #fff; font: 700 clamp(1.5rem, 2.3vw, 2.2rem)/1 var(--titulos); letter-spacing: .04em; }
+.su-celular-campo input::placeholder { color: #fff; opacity: .62; }
+.su-celular-campo input:focus { outline: none; }
+.su-celular-campo:focus-within { box-shadow: 0 0 0 4px rgb(255 255 255 / .35); }
+.su-celular-campo .boton { min-height: 56px; padding: 0 34px; font-size: 1.15rem; }
+.su-celular label { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 1rem; line-height: 1.4; }
+.su-celular label input { flex: none; width: 22px; height: 22px; accent-color: var(--azul); }
+.su-celular [role="alert"] { font-weight: 600; }
+.su-celular-listo { display: flex; align-items: center; gap: 24px; }
+.su-celular-listo strong { font: 700 clamp(2.2rem, 4.4vw, 4rem)/1.1 var(--titulos); }
+.su-celular-listo button { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+/* Maneje usted: la misma vía, pero la mula hace caso */
+.maneje { position: relative; isolation: isolate; height: clamp(600px, calc(100 * var(--vh) - var(--nav)), 860px); background: var(--azul-hondo); color: #fff; overflow: hidden; }
+.maneje canvas { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; }
+.maneje-texto { position: absolute; top: clamp(26px, 4.5vh, 50px); left: var(--lado); max-width: 640px; }
+.maneje-texto p { margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
+.maneje-mandos { position: absolute; left: 0; bottom: clamp(24px, 4.5vh, 46px); width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 0 var(--lado); }
+.maneje-mandos .velocimetro { margin-right: clamp(0px, 2vw, 28px); }
+.maneje-mandos .boton { min-height: 62px; padding: 0 34px; font-size: 1.15rem; }
+.maneje-mandos [aria-pressed="true"] { background: var(--rojo); color: #fff; }
+.maneje-pregunta { position: absolute; z-index: 1; right: var(--lado); bottom: 130px; padding: 20px 22px 16px; border-radius: 24px; background: #fff; color: var(--tinta); box-shadow: 0 18px 50px rgb(4 22 34 / .55); animation: subir .45s cubic-bezier(.2, 1, .4, 1) both; }
+.maneje-pregunta h3 { font-size: 1.35rem; color: var(--azul); }
+.maneje-pregunta ul { display: flex; gap: 6px; margin-top: 12px; }
+.maneje-pregunta button { display: grid; justify-items: center; gap: 6px; padding: 8px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+.maneje-pregunta button:hover { background: var(--niebla); }
+.maneje-pregunta .senal { display: block; width: 76px; height: 76px; }
+@keyframes subir { from { opacity: 0; transform: translateY(30px); } }
 
 /* Carpa: la mula de lado, con la carga escrita en la lona. La imagen cubre 17,25 m de largo por 5 m
    de alto y empieza 0,75 m detrás del remolque; de ahí salen todas las medidas */
@@ -180,7 +233,7 @@ p { max-width: 58ch; text-wrap: pretty; }
 .remesa-cabeza span { font-size: .9rem; line-height: 1.4; text-align: right; white-space: nowrap; }
 .remesa label { font-weight: 600; font-size: 1rem; }
 .remesa input, .remesa select, .remesa textarea { display: block; width: 100%; min-height: 48px; padding: 8px 0; font-weight: 400; font-size: 1.1rem; border-bottom: 2px solid #7d919d; border-radius: 0; background: #fff; }
-.remesa input:focus, .remesa select:focus, .remesa textarea:focus { outline: none; border-color: var(--rojo); box-shadow: 0 2px 0 var(--rojo); }
+.remesa input:focus, .remesa select:focus, .remesa textarea:focus { outline: none; border-color: var(--rojo); box-shadow: inset 0 -2px 0 var(--rojo); }
 .remesa ::placeholder { color: #61747f; }
 .remesa .boton:focus-visible { outline-color: var(--azul); }
 .ancho { grid-column: 1 / -1; }
@@ -291,7 +344,8 @@ p { max-width: 58ch; text-wrap: pretty; }
   .hero { --e: clamp(560px, min(calc(100 * var(--vh) - 112px), 64vw), 960px); }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) { .nav, .nav nav { gap: 18px; } }
+@media (max-width: 1000px) {
   .nav-menu { display: block; }
   .nav { gap: 16px; }
   .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 14px var(--lado) 24px; background: #fff; border-bottom: 3px solid var(--rojo); font-size: 1.3rem; }
@@ -324,7 +378,24 @@ p { max-width: 58ch; text-wrap: pretty; }
   .ruta li.abajo { bottom: 9%; }
   /* La vía sube un poco: así el botón de WhatsApp no tapa la cabina */
   .ruta-tira { height: calc(100% - 48px); }
-  .ruta h2 { top: 16px; }
+  .ruta-cabeza { top: 14px; gap: 8px; }
+  .velocimetro { padding: 4px 16px 4px 4px; font-size: .95rem; }
+  .velocimetro i { width: 46px; height: 46px; border-width: 6px; font-size: 1.1rem; }
+  .velocimetro b { font-size: 2rem; }
+  .ruta-cabeza { flex-direction: column; align-items: flex-start; }
+  .avisos { top: 10px; right: 14px; }
+  .maneje { height: clamp(580px, calc(88 * var(--vh)), 720px); }
+  .maneje-texto { right: var(--lado); }
+  .maneje-texto p { font-size: 1.05rem; }
+  .maneje-mandos { bottom: 22px; padding-right: calc(var(--lado) + 68px); gap: 10px; }
+  .maneje-mandos .velocimetro { margin: 0; }
+  .maneje-mandos .boton { width: 100%; min-height: 54px; }
+  .maneje-pregunta { left: 14px; right: 14px; bottom: 22px; padding: 18px 14px 12px; }
+  .maneje-mandos.preguntando { visibility: hidden; }
+  .maneje-pregunta ul { justify-content: space-between; gap: 0; }
+  .maneje-pregunta button { padding: 6px 2px; font-size: .95rem; }
+  .maneje-pregunta .senal { width: 66px; height: 66px; }
+  .su-celular { grid-template-columns: minmax(0, 1fr); }
   .ruta-modo { top: auto; right: auto; bottom: 8px; left: var(--lado); min-height: 44px; }
   .pildora { width: min(118px, calc(var(--h) * .18)); height: min(248px, calc(var(--h) * .378)); border-width: 5px; }
   .nosotros, .folleto, .cotizar { grid-template-columns: minmax(0, 1fr); }
@@ -365,7 +436,20 @@ p { max-width: 58ch; text-wrap: pretty; }
   :root { --nav: 58px; }
   .nav-logo img { height: 44px; }
   .ruta-tira { height: 100%; }
-  .ruta h2 { top: 9px; font-size: 1.6rem; }
+  .ruta-cabeza { top: 9px; }
+  .ruta h2 { font-size: 1.6rem; }
+  .velocimetro i { width: 34px; height: 34px; border-width: 5px; font-size: .85rem; }
+  .velocimetro b { font-size: 1.4rem; }
+  .maneje { height: clamp(320px, calc(100 * var(--vh) - var(--nav)), 440px); }
+  .maneje-texto { top: 16px; }
+  .maneje-texto p { display: none; }
+  .maneje-mandos { bottom: 16px; flex-wrap: nowrap; gap: 10px; padding: 0 76px 0 var(--lado); }
+  .maneje-mandos .boton { width: auto; min-height: 50px; padding: 0 20px; font-size: 1rem; white-space: nowrap; }
+  .maneje-pregunta { left: auto; right: 84px; bottom: 8px; display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 20px; }
+  .maneje-pregunta h3 { width: 130px; font-size: 1.2rem; }
+  .maneje-pregunta ul { gap: 4px; margin: 0; }
+  .maneje-pregunta .senal { width: 58px; height: 58px; }
+  .maneje-mandos.preguntando { visibility: hidden; }
   .ruta li { width: calc(var(--h) * 1.06); height: 46%; gap: 14px; font-size: 14px; line-height: 1.4; }
   .ruta li.arriba { top: 17%; }
   .ruta li.abajo { bottom: 5%; }

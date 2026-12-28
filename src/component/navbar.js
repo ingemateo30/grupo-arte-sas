@@ -9,6 +9,7 @@ const enlaces = [
   ["Nosotros", "/#nosotros"],
   ["Sostenibilidad", "/#sostenibilidad"],
   ["Brochure", "/brochure"],
+  ...(process.env.PORTAL ? [["Ingresar", "/ingreso"]] : []),
 ];
 
 export default function Navbar() {

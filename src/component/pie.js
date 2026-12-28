@@ -11,6 +11,7 @@ export default function Pie() {
         <Link href="/#nosotros">Nosotros</Link>
         <Link href="/brochure">Brochure</Link>
         <Link href="/#cotizar">Cotizar</Link>
+        {process.env.PORTAL && <Link href="/ingreso">Ingresar</Link>}
       </nav>
       <p>© {new Date().getFullYear()} {empresa.nombre}. NIT {empresa.nit}</p>
       <a className="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" href={enlaceWhatsapp("Hola, quiero información sobre sus servicios de transporte.")}>

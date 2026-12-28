@@ -3,7 +3,10 @@ import Link from "next/link";
 import Navbar from "@/component/navbar";
 import Hero from "@/component/hero";
 import Servicios from "@/component/servicios";
+import SuCelular from "@/component/suCelular";
 import Ruta from "@/component/ruta";
+import Maneje from "@/component/maneje";
+import Avisos from "@/component/avisos";
 import Cargas from "@/component/cargas";
 import Cotizador from "@/component/cotizador";
 import Pie from "@/component/pie";
@@ -17,7 +20,9 @@ export default function Home() {
       <main>
         <Hero />
         <Servicios />
+        <SuCelular />
         <Ruta />
+        <Maneje />
         <Cargas />
 
         <section id="nosotros" className="nosotros">
@@ -71,6 +76,7 @@ export default function Home() {
         <Cotizador />
       </main>
       <Pie />
+      <Avisos />
     </>
   );
 }

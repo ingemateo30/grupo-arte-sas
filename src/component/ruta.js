@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import { paradas } from "@/data/empresa";
-import vistas from "@/data/mula-via.webp";
-import { CENTRO, dibujarMula, EJE_DELANTERO, EJES_REMOLQUE, LARGO, LIENZO, SENO } from "./mula";
+import { avisar } from "./avisos";
+import { CENTRO, dibujarMula, EJE_DELANTERO, EJES_REMOLQUE, LARGO, LIENZO, SENO, traerVistas } from "./mula";
+import Velocimetro, { LIMITE, marcar } from "./velocimetro";
 
 const ANCHO = 4300;
 const ALTO = 900;
@@ -64,20 +65,15 @@ const largoEn = (x) => {
   return mezcla(via[a].l, via[b].l, t);
 };
 
-// Trae las vistas de la mula ya decodificadas, sin trabar el desplazamiento.
-async function traerVistas() {
-  if (window.createImageBitmap) return createImageBitmap(await (await fetch(vistas.src, { priority: "low" })).blob());
-  const imagen = new window.Image();
-  imagen.src = vistas.src;
-  await imagen.decode();
-  return imagen;
-}
+// La velocidad de la mula a escala. De 90 para arriba se comprime: una bajada muy brusca daría 300 km/h.
+const enPantalla = (v) => Math.min(138, v < 90 ? v : 90 + (v - 90) * 0.3);
 
 export default function Ruta() {
   const seccion = useRef(null);
   const tira = useRef(null);
   const lienzo = useRef(null);
   const hoja = useRef(null);
+  const reloj = useRef(null);
   const [quieta, setQuieta] = useState(false);
 
   useEffect(() => {
@@ -87,6 +83,10 @@ export default function Ruta() {
     let cuadro = 0;
     let antes = 0;
     let puesta = false;
+    let velocidad = 0;
+    let largoAntes = null;
+    let excedida = 0;
+    let salto = 0; // hasta cuándo no se avisa
     let p, ancho, escala, metro, puntos, rumbos, tramos;
 
     const medir = () => {
@@ -106,7 +106,6 @@ export default function Ruta() {
       c.height = Math.round(LIENZO.alto * metro * escala * puntos);
       c.style.width = `${c.width / puntos}px`;
       c.style.height = `${c.height / puntos}px`;
-      ctx.imageSmoothingQuality = "high";
     };
 
     const pintar = (ahora) => {
@@ -116,19 +115,35 @@ export default function Ruta() {
       const meta = quieta ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
       // La mula tiene peso: alcanza al desplazamiento con una inercia corta, sin dar saltos.
       if (fuera || p === undefined) p = meta;
-      p += (meta - p) * (1 - Math.exp(-(antes ? Math.min(50, ahora - antes) : 16) / 90));
-      if (Math.abs(meta - p) > 0.0002) {
+      const dt = antes ? Math.min(50, ahora - antes) : 16;
+      p += (meta - p) * (1 - Math.exp(-dt / 90));
+      const sigue = Math.abs(meta - p) > 0.0002;
+      if (!sigue) p = meta;
+      if (sigue || velocidad > 1) {
         antes = ahora;
         pedir();
-      } else {
-        antes = 0;
-        p = meta;
+      } else antes = 0;
+      if (fuera) {
+        velocidad = 0;
+        largoAntes = null;
+        return;
       }
-      if (fuera) return;
       // Entre parada y parada acelera; al llegar a cada una baja la velocidad.
       const s = Math.min(tramos.length - 2, Math.floor(p * (tramos.length - 1)));
       const u = p * (tramos.length - 1) - s;
-      const { a, b, t } = buscar("l", mezcla(tramos[s], tramos[s + 1], u - (0.6 / (2 * Math.PI)) * Math.sin(2 * Math.PI * u)));
+      const recorrido = mezcla(tramos[s], tramos[s + 1], u - (0.6 / (2 * Math.PI)) * Math.sin(2 * Math.PI * u));
+      const { a, b, t } = buscar("l", recorrido);
+      // Metros por segundo a kilómetros por hora, promediados: un golpe de rueda no es ir rápido.
+      const actual = largoAntes === null ? 0 : (Math.abs(recorrido - largoAntes) / metro / dt) * 3600;
+      largoAntes = recorrido;
+      velocidad += (actual - velocidad) * (1 - Math.exp(-dt / 330));
+      const kmh = enPantalla(velocidad);
+      marcar(reloj.current, kmh);
+      excedida = kmh > LIMITE && ahora > salto ? excedida + dt : 0;
+      if (excedida > 350) {
+        salto = ahora + 12000;
+        avisar("velocidad", { velocidad: Math.round(kmh) });
+      }
       const x = mezcla(via[a].x, via[b].x, t);
       const y = mezcla(via[a].y, via[b].y, t);
       const centro = x - CENTRO * metro;
@@ -148,28 +163,35 @@ export default function Ruta() {
       items.forEach((li, i) => li.classList.toggle("activa", Math.abs(X[i] - centro) < 430));
     };
     const pedir = () => { cuadro ||= requestAnimationFrame(pintar); };
-    const alCambiar = () => { medir(); pedir(); };
+    // Saltar a otra parte de la página con un enlace también la hace pasar volando: eso no cuenta.
+    const alSaltar = (e) => { if (e.target.closest?.("a[href*='#']")) salto = performance.now() + 2500; };
 
     medir();
     pintar();
     // La mula se descarga con el primer desplazamiento, para que esté lista al llegar al recorrido.
-    const traer = () => {
-      if (hoja.current) return;
-      traerVistas().then((v) => {
-        hoja.current = v;
-        lienzo.current?.classList.add("lista");
-        if (vivo) pedir();
-      }, () => {});
+    const traer = () => traerVistas(metro * escala * puntos).then((v) => {
+      if (!vivo) return;
+      hoja.current = v;
+      lienzo.current.classList.add("lista");
+      pedir();
+    }, () => {});
+    const alCambiar = () => {
+      medir();
+      largoAntes = null;
+      if (hoja.current) traer();
+      pedir();
     };
     if (scrollY > 0 || seccion.current.getBoundingClientRect().top < innerHeight) traer();
     else addEventListener("scroll", traer, { passive: true, once: true });
     addEventListener("scroll", pedir, { passive: true });
+    document.addEventListener("click", alSaltar);
     addEventListener("resize", alCambiar);
     return () => {
       vivo = false;
       cancelAnimationFrame(cuadro);
       removeEventListener("scroll", traer);
       removeEventListener("scroll", pedir);
+      document.removeEventListener("click", alSaltar);
       removeEventListener("resize", alCambiar);
     };
   }, [quieta]);
@@ -183,7 +205,10 @@ export default function Ruta() {
   return (
     <section id="ruta" className={quieta ? "ruta quieta" : "ruta"} ref={seccion} aria-labelledby="ruta-titulo">
       <div className="ruta-fija">
-        <h2 id="ruta-titulo">Así viaja su carga</h2>
+        <div className="ruta-cabeza">
+          <h2 id="ruta-titulo">Así viaja su carga</h2>
+          {!quieta && <Velocimetro ref={reloj} />}
+        </div>
         <div className="ruta-carril" tabIndex={quieta ? 0 : undefined}>
           <div className="ruta-tira" ref={tira}>
             <svg className="ruta-via" viewBox={`0 0 ${ANCHO} ${ALTO}`} aria-hidden="true">
