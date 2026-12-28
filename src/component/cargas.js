@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import Image, { getImageProps } from "next/image";
 import { elegir } from "./elegir";
-import { cargas } from "@/data/empresa";
+import { cargas, OTRA_CARGA } from "@/data/empresa";
 
 const comun = { alt: "Mula de lado con carpa negra, amarrada con cuerdas a un riel con cinta reflectiva" };
 const { props: { srcSet: entera, ...img } } = getImageProps({ ...comun, src: "/mula.webp", width: 3450, height: 1000, sizes: "100vw" });
@@ -35,7 +35,7 @@ export default function Cargas() {
     <section className="carpa" ref={seccion} aria-labelledby="carpa-titulo">
       <Image className="carpa-fondo" src="/chicamocha.webp" alt="" fill sizes="100vw" />
       <h2 id="carpa-titulo">Lo que va bajo la carpa</h2>
-      <p>Toque su tipo de carga para cotizarla.</p>
+      <p>Toque su tipo de carga para cotizarla. <a href="#cotizar" onClick={() => elegir(OTRA_CARGA)}>¿Mueve otra? Escríbala aquí.</a></p>
       <div className="mula" ref={mula}>
         <picture>
           <source media="(max-width: 560px)" srcSet={cola} sizes="165vw" />
@@ -46,7 +46,7 @@ export default function Cargas() {
         {[1.15, 2.42, 3.69, 10.125, 11.475, 14.15].map((x) => <i key={x} style={{ "--x": x }} />)}
         <ul>
           {cargas.map((c) => (
-            <li key={c}><a href="#cotizar" onClick={() => elegir("carga", c)}>{c}</a></li>
+            <li key={c}><a href="#cotizar" onClick={() => elegir(c)}>{c}</a></li>
           ))}
         </ul>
       </div>

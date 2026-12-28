@@ -70,8 +70,8 @@ p { max-width: 58ch; text-wrap: pretty; }
 .camion { animation: llegar 1.8s cubic-bezier(.16, .8, .3, 1) both; }
 @keyframes llegar { from { transform: translateX(820px); } }
 
-/* Servicios: las fotos se miran por el ojo de la "a" */
-.servicios { padding: clamp(60px, 6vw, 92px) var(--lado) clamp(64px, 7vw, 110px); }
+/* Qué hacemos: las fotos se miran por el ojo de la "a" */
+.hacemos { padding: clamp(60px, 6vw, 92px) var(--lado) clamp(64px, 7vw, 110px); }
 .ventanas { display: flex; gap: 16px; height: clamp(440px, calc(62 * var(--vh)), 600px); margin-top: 36px; }
 .ventana { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 110px; background: var(--azul); color: #fff; transition: flex-grow .55s cubic-bezier(.2, .8, .2, 1); }
 .ventana.activa { flex-grow: 4.8; }
@@ -159,7 +159,8 @@ p { max-width: 58ch; text-wrap: pretty; }
 .carpa::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(var(--azul), transparent 26%); }
 .carpa::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; z-index: -1; height: 8.8vw; border: solid #fff; border-width: 4px 0; background: repeating-linear-gradient(90deg, #fff 0 2.6vw, transparent 2.6vw 5vw) 0 62% / 100% 4px no-repeat, var(--rojo); }
 .carpa > h2, .carpa > p { padding: 0 var(--lado); }
-.carpa > p { margin-top: 10px; font-size: 1.2rem; }
+.carpa > p { max-width: none; margin-top: 10px; font-size: 1.2rem; }
+.carpa > p a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .mula { position: relative; margin-top: 1vw; padding-top: 28.986%; }
 .mula img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; }
 .mula ul { position: absolute; top: 19%; left: 8.6%; width: 64.4%; height: 42.5%; display: flex; flex-wrap: wrap; align-content: center; gap: 0 .5em; font: 700 4.6vw/1.2 var(--titulos); -webkit-mask: url("/lona-pliegues.webp") 0 0 / 100% 100%; mask: url("/lona-pliegues.webp") 0 0 / 100% 100%; }
@@ -217,7 +218,8 @@ p { max-width: 58ch; text-wrap: pretty; }
 .remesa input, .remesa select, .remesa textarea { display: block; width: 100%; min-height: 48px; padding: 8px 0; font-weight: 400; font-size: 1.1rem; border-bottom: 2px solid #7d919d; border-radius: 0; background: #fff; }
 .remesa input:focus, .remesa select:focus, .remesa textarea:focus { outline: none; border-color: var(--rojo); box-shadow: inset 0 -2px 0 var(--rojo); }
 .remesa ::placeholder { color: #61747f; }
-.remesa .boton:focus-visible { outline-color: var(--azul); }
+.remesa .boton:focus-visible, .remesa a:focus-visible { outline-color: var(--azul); }
+.remesa a { font-weight: 600; color: var(--azul); text-decoration: underline; }
 .ancho { grid-column: 1 / -1; }
 
 /* Pie */
@@ -274,14 +276,14 @@ p { max-width: 58ch; text-wrap: pretty; }
 .p-cifras dd { font: 700 13cqw/1.12 var(--titulos); }
 .p-cifras dt { font-size: 3.8cqw; }
 
-.p-servicios { background: var(--azul); color: #fff; }
-.p-servicios > * { margin-inline: 9cqw; }
-.p-servicios > h2 { margin-top: 10cqw; margin-bottom: 4.5cqw; padding-bottom: 3cqw; border-bottom: .8cqw solid #fff; }
-.p-servicios section { display: flex; align-items: center; gap: 5cqw; margin-bottom: 3cqw; }
-.p-servicios img { flex: none; width: 28cqw; height: 24cqw; max-width: none; object-fit: cover; border-radius: 6cqw; }
-.p-servicios section:nth-of-type(odd) img { border-radius: 12.5cqw 0 0 12.5cqw; }
-.p-servicios section:nth-of-type(even) img { border-radius: 0 12.5cqw 12.5cqw 0; }
-.p-servicios section p { margin-top: .8cqw; font-size: 3.2cqw; line-height: 1.4; }
+.p-hacemos { background: var(--azul); color: #fff; }
+.p-hacemos > * { margin-inline: 9cqw; }
+.p-hacemos > h2 { margin-top: 10cqw; margin-bottom: 4.5cqw; padding-bottom: 3cqw; border-bottom: .8cqw solid #fff; }
+.p-hacemos section { display: flex; align-items: center; gap: 5cqw; margin-bottom: 3cqw; }
+.p-hacemos img { flex: none; width: 28cqw; height: 24cqw; max-width: none; object-fit: cover; border-radius: 6cqw; }
+.p-hacemos section:nth-of-type(odd) img { border-radius: 12.5cqw 0 0 12.5cqw; }
+.p-hacemos section:nth-of-type(even) img { border-radius: 0 12.5cqw 12.5cqw 0; }
+.p-hacemos section p { margin-top: .8cqw; font-size: 3.2cqw; line-height: 1.4; }
 
 .p-carpa { isolation: isolate; background: var(--azul); color: #fff; }
 .p-carpa > .p-fondo { object-position: 40% 50%; }

@@ -1,14 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { cargas, empresa, enlaceWhatsapp, servicios } from "@/data/empresa";
+import { cargas, empresa, enlaceCorreo, enlaceWhatsapp, OTRA_CARGA } from "@/data/empresa";
 
 export default function Cotizador() {
-  const [datos, setDatos] = useState({ carga: "", servicio: "" });
-  const cambiar = (e) => setDatos({ ...datos, [e.target.name]: e.target.value });
+  const [carga, setCarga] = useState("");
+  const [solicitud, setSolicitud] = useState("");
+  const otra = carga === OTRA_CARGA;
 
   useEffect(() => {
-    const oir = (e) => setDatos((d) => ({ ...d, ...e.detail }));
+    const oir = (e) => {
+      setCarga(e.detail);
+      setSolicitud("");
+    };
     addEventListener("cotizar", oir);
     return () => removeEventListener("cotizar", oir);
   }, []);
@@ -16,15 +20,17 @@ export default function Cotizador() {
   const enviar = (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget));
-    const lineas = [
+    const mensaje = [
       `Hola, soy ${d.nombre}. Quiero cotizar un transporte.`,
       `Origen: ${d.origen}`,
       `Destino: ${d.destino}`,
-      `Carga: ${d.carga}`,
-      d.servicio && `Servicio: ${d.servicio}`,
+      `Carga: ${d.cual || d.carga}`,
       d.detalle && `Detalles: ${d.detalle}`,
-    ].filter(Boolean);
-    window.open(enlaceWhatsapp(lineas.join("\n")), "_blank", "noopener");
+    ].filter(Boolean).join("\n");
+    setSolicitud(mensaje);
+    const pestana = window.open(enlaceWhatsapp(mensaje), "_blank");
+    if (pestana) pestana.opener = null;
+    else location.href = enlaceWhatsapp(mensaje); // hay navegadores que no dejan abrir otra pestaña
   };
 
   return (
@@ -40,29 +46,29 @@ export default function Cotizador() {
           <span>{empresa.horario}</span>
         </address>
       </div>
-      <form className="remesa" onSubmit={enviar}>
+      <form className="remesa" onSubmit={enviar} onChange={() => setSolicitud("")}>
         <div className="remesa-cabeza">
           <strong>Solicitud de cotización</strong>
           <span>{empresa.nombre}<br />NIT {empresa.nit}</span>
         </div>
         <label>Origen<input name="origen" required placeholder="Ciudad de cargue" /></label>
         <label>Destino<input name="destino" required placeholder="Ciudad de entrega" /></label>
-        <label>Tipo de carga
-          <select name="carga" required value={datos.carga} onChange={cambiar}>
+        <label className={otra ? undefined : "ancho"}>Tipo de carga
+          <select name="carga" required value={carga} onChange={(e) => setCarga(e.target.value)}>
             <option value="">Elija una</option>
             {cargas.map((c) => <option key={c}>{c}</option>)}
-            <option>Otra</option>
+            <option>{OTRA_CARGA}</option>
           </select>
         </label>
-        <label>Servicio (opcional)
-          <select name="servicio" value={datos.servicio} onChange={cambiar}>
-            <option value="">No estoy seguro</option>
-            {servicios.map((s) => <option key={s.id}>{s.nombre}</option>)}
-          </select>
-        </label>
+        {otra && <label>Escriba cuál<input name="cual" required placeholder="Qué va a mover" /></label>}
         <label className="ancho">Su nombre o empresa<input name="nombre" required autoComplete="name" /></label>
         <label className="ancho">Peso, fechas u otros detalles (opcional)<textarea name="detalle" rows="2" /></label>
         <button className="boton rojo ancho">Enviar por WhatsApp</button>
+        {solicitud && (
+          <p className="ancho" role="status">
+            Su solicitud ya está escrita en WhatsApp: solo falta que la envíe. Si no se abrió, <a href={enlaceWhatsapp(solicitud)} target="_blank" rel="noopener noreferrer">ábrala aquí</a> o <a href={enlaceCorreo("Solicitud de cotización", solicitud)}>mándela por correo</a>.
+          </p>
+        )}
       </form>
     </section>
   );

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Escena from "./escena";
 import LetraA from "./letraA";
-import { cargas, cifras, clientes, empresa, enlaceWhatsapp, paradas, servicios } from "@/data/empresa";
+import { cargas, cifras, clientes, empresa, enlaceWhatsapp, hacemos, paradas } from "@/data/empresa";
 
 // Las páginas se miden en cqw: se ven igual en el visor, en el móvil y en el PDF.
 export const Portada = () => (
@@ -9,7 +9,7 @@ export const Portada = () => (
     <img className="p-fondo" src="/chicamocha.webp" alt="" />
     <Escena />
     <h2>Mover carga es un arte</h2>
-    <p>Brochure de servicios</p>
+    <p>Transporte de carga en Colombia</p>
     <div className="p-placa"><img src="/logo-recortado.png" alt="Grupo Arte SAS" /></div>
   </article>
 );
@@ -31,11 +31,11 @@ const Cifras = () => (
   </article>
 );
 
-const Servicios = () => (
-  <article className="pag p-servicios">
-    <h2>Servicios</h2>
-    {servicios.map((s) => (
-      <section key={s.id}><img src={s.foto} alt={s.alt} /><div><h3>{s.nombre}</h3><p>{s.texto}</p></div></section>
+const QueHacemos = () => (
+  <article className="pag p-hacemos">
+    <h2>Qué hacemos</h2>
+    {hacemos.map((h) => (
+      <section key={h.id}><img src={h.foto} alt={h.alt} /><div><h3>{h.nombre}</h3><p>{h.texto}</p></div></section>
     ))}
   </article>
 );
@@ -83,4 +83,4 @@ const Contacto = () => {
   );
 };
 
-export const paginas = [Portada, QuienesSomos, Cifras, Servicios, Carga, Operacion, Respaldo, Contacto];
+export const paginas = [Portada, QuienesSomos, Cifras, QueHacemos, Carga, Operacion, Respaldo, Contacto];

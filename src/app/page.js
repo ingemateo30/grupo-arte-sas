@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/component/navbar";
 import Hero from "@/component/hero";
-import Servicios from "@/component/servicios";
+import Hacemos from "@/component/hacemos";
 import Ruta from "@/component/ruta";
 import Maneje from "@/component/maneje";
 import Avisos from "@/component/avisos";
@@ -18,7 +18,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Servicios />
+        <Hacemos />
         <Ruta />
         <Maneje />
         <Cargas />
@@ -59,7 +59,7 @@ export default function Home() {
         <section className="folleto">
           <div>
             <h2>Llévese la empresa en un brochure</h2>
-            <p>Servicios, tipos de carga, seguridad y contacto en ocho páginas para hojear en línea o compartir en PDF.</p>
+            <p>Quiénes somos, qué cargamos y cómo cuidamos cada viaje, en ocho páginas para hojear en línea o compartir en PDF.</p>
             <div className="acciones">
               <Link className="boton blanco" href="/brochure">Hojear el brochure</Link>
               <a className="boton borde" href="/brochure-grupo-arte.pdf" download>Descargar PDF</a>

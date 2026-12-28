@@ -9,7 +9,7 @@ export const empresa = {
   ciudad: "San\u00a0Gil, Santander",
   horario: "Lunes a viernes, 8:00 a. m. a 6:00 p. m.",
   mision:
-    "Proporcionar soluciones de transporte de carga eficientes y personalizadas, superando las expectativas de nuestros clientes mediante un servicio de excelencia y compromiso con la innovación.",
+    "Proporcionar soluciones de transporte de carga eficientes y personalizadas, superando las expectativas de nuestros clientes mediante la excelencia y el compromiso con la innovación.",
   vision:
     "Ser reconocidos como la empresa de transporte de carga más eficaz, innovadora y confiable de Colombia, estableciendo nuevos estándares de calidad en el sector.",
   valores: ["Compromiso", "Puntualidad", "Innovación", "Excelencia"],
@@ -22,7 +22,7 @@ export const cifras = [
   { valor: "24 h", texto: "de\u00a0seguimiento satelital" },
 ];
 
-export const servicios = [
+export const hacemos = [
   {
     id: "nacional",
     nombre: "Transporte nacional",
@@ -54,12 +54,13 @@ export const servicios = [
 ];
 
 export const cargas = ["Abonos", "Maíz", "Productos agrícolas", "Herramientas", "Cerámica"];
+export const OTRA_CARGA = "Otro tipo de carga";
 
 export const paradas = [
   { titulo: "Cuéntenos qué mueve", texto: "Origen, destino y tipo de carga. Con eso un asesor le responde.", foto: "/26.jpg", alt: "Cajas subiendo a un vehículo por una banda" },
   { titulo: "Revisamos el vehículo", texto: "Ninguno sale sin una revisión minuciosa de su funcionamiento.", foto: "/camion-revision.webp", alt: "Frente de un tractocamión rojo con carpa" },
   { titulo: "Seguimos el viaje", texto: "GPS en cada vehículo, asistencia en carretera y carga asegurada.", foto: "/s11.jpg", foco: "14%", alt: "Tractocamión con carpa en una vía nacional" },
-  { titulo: "Entregamos sin papeleo", texto: "Trámites digitales y factura electrónica al cerrar el servicio.", foto: "/s3.jpg", foco: "89%", alt: "Teléfono con la ruta de un camión en el mapa" },
+  { titulo: "Entregamos sin papeleo", texto: "Trámites digitales y factura electrónica al cerrar el viaje.", foto: "/s3.jpg", foco: "89%", alt: "Teléfono con la ruta de un camión en el mapa" },
 ];
 
 export const clientes = [
@@ -72,3 +73,7 @@ export const clientes = [
 
 export const enlaceWhatsapp = (mensaje) =>
   `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+// Los correos separan los renglones con \r\n: con solo \n, algunos los pegan.
+export const enlaceCorreo = (asunto, mensaje) =>
+  `mailto:${empresa.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje.replace(/\n/g, "\r\n"))}`;

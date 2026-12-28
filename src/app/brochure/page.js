@@ -3,8 +3,8 @@ import Pie from "@/component/pie";
 import VisorBrochure from "@/component/visorBrochure";
 
 export const metadata = {
-  title: "Brochure de servicios | Grupo Arte SAS",
-  description: "Brochure digital de Grupo Arte SAS: servicios, tipos de carga, seguridad en carretera y contacto.",
+  title: "Brochure digital | Grupo Arte SAS",
+  description: "Brochure digital de Grupo Arte SAS: qué hacemos, tipos de carga, seguridad en carretera y contacto.",
 };
 
 export default function Brochure() {
@@ -13,7 +13,7 @@ export default function Brochure() {
       <Navbar />
       <main className="visor">
         <div className="visor-cabeza">
-          <h1>Brochure de servicios</h1>
+          <h1>Brochure digital</h1>
           <a className="boton rojo" href="/brochure-grupo-arte.pdf" download>Descargar PDF</a>
         </div>
         <VisorBrochure />
