@@ -43,7 +43,6 @@ export default function Cotizador() {
           <a href={`tel:${empresa.telefono.replace(/ /g, "")}`}>{empresa.telefono}</a>
           <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a>
           <span>{empresa.direccion}, {empresa.ciudad}</span>
-          <span>{empresa.horario}</span>
         </address>
       </div>
       <form className="remesa" onSubmit={enviar} onChange={() => setSolicitud("")}>

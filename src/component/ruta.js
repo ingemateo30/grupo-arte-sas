@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 import Image from "next/image";
 import { paradas } from "@/data/empresa";
 import { avisar } from "./avisos";
-import { CENTRO, dibujarMula, EJE_DELANTERO, EJES_REMOLQUE, LARGO, LIENZO, SENO, traerVistas } from "./mula";
+import { CENTRO, corrido, dibujarMula, EJE_DELANTERO, EJES_REMOLQUE, hojaPara, LARGO, LIENZO, RADIO, SENO, traerVistas } from "./mula";
 import Velocimetro, { LIMITE, marcar } from "./velocimetro";
 
 const ANCHO = 4300;
@@ -72,7 +72,6 @@ export default function Ruta() {
   const seccion = useRef(null);
   const tira = useRef(null);
   const lienzo = useRef(null);
-  const hoja = useRef(null);
   const reloj = useRef(null);
   const [quieta, setQuieta] = useState(false);
 
@@ -87,6 +86,7 @@ export default function Ruta() {
     let largoAntes = null;
     let excedida = 0;
     let salto = 0; // hasta cuándo no se avisa
+    let dibujada = []; // con qué hoja y en qué punto de la vía se dibujó la mula
     let p, ancho, escala, metro, puntos, rumbos, tramos;
 
     const medir = () => {
@@ -104,6 +104,7 @@ export default function Ruta() {
       const c = lienzo.current;
       c.width = Math.round(LIENZO.ancho * metro * escala * puntos);
       c.height = Math.round(LIENZO.alto * metro * escala * puntos);
+      dibujada = [];
       c.style.width = `${c.width / puntos}px`;
       c.style.height = `${c.height / puntos}px`;
     };
@@ -134,7 +135,8 @@ export default function Ruta() {
       const recorrido = mezcla(tramos[s], tramos[s + 1], u - (0.6 / (2 * Math.PI)) * Math.sin(2 * Math.PI * u));
       const { a, b, t } = buscar("l", recorrido);
       // Metros por segundo a kilómetros por hora, promediados: un golpe de rueda no es ir rápido.
-      const actual = largoAntes === null ? 0 : (Math.abs(recorrido - largoAntes) / metro / dt) * 3600;
+      const avance = largoAntes === null ? 0 : Math.abs(recorrido - largoAntes) / metro;
+      const actual = (avance / dt) * 3600;
       largoAntes = recorrido;
       velocidad += (actual - velocidad) * (1 - Math.exp(-dt / 330));
       const kmh = enPantalla(velocidad);
@@ -148,11 +150,14 @@ export default function Ruta() {
       const y = mezcla(via[a].y, via[b].y, t);
       const centro = x - CENTRO * metro;
       const lado = metro * escala;
-      if (hoja.current) {
+      const vistas = hojaPara(lado * puntos);
+      // No se vuelve a dibujar si está quieta (el velocímetro tarda en bajar) ni si ya pasó por debajo del menú.
+      if (vistas && r.bottom > 90 && (vistas !== dibujada[0] || recorrido !== dibujada[1])) {
+        dibujada = [vistas, recorrido];
         ctx.setTransform(puntos, 0, 0, puntos, 0, 0);
         ctx.clearRect(0, 0, LIENZO.ancho * lado, LIENZO.alto * lado);
         ctx.translate(LIENZO.x * lado, LIENZO.y * lado);
-        dibujarMula(ctx, hoja.current, mezcla(rumbos[a][0], rumbos[b][0], t), mezcla(rumbos[a][1], rumbos[b][1], t), lado);
+        dibujarMula(ctx, vistas, mezcla(rumbos[a][0], rumbos[b][0], t), mezcla(rumbos[a][1], rumbos[b][1], t), lado, { rueda: recorrido / metro / RADIO, borroso: corrido(avance) });
       }
       lienzo.current.style.transform = `translate3d(${x * escala - LIENZO.x * lado}px, ${y * escala - LIENZO.y * lado}px, 0)`;
       const corrida = Math.max(0, Math.min(ancho - innerWidth, centro * escala - innerWidth / 2));
@@ -169,20 +174,26 @@ export default function Ruta() {
     medir();
     pintar();
     // La mula se descarga con el primer desplazamiento, para que esté lista al llegar al recorrido.
-    const traer = () => traerVistas(metro * escala * puntos).then((v) => {
-      if (!vivo) return;
-      hoja.current = v;
+    const mostrar = () => {
+      if (!vivo || !hojaPara(1)) return;
       lienzo.current.classList.add("lista");
       pedir();
-    }, () => {});
+    };
+    const traer = () => {
+      traerVistas("ligera").then(mostrar, () => {});
+      traerVistas("via").then(mostrar, () => setTimeout(() => vivo && traer(), 5000));
+    };
     const alCambiar = () => {
       medir();
       largoAntes = null;
-      if (hoja.current) traer();
       pedir();
     };
     if (scrollY > 0 || seccion.current.getBoundingClientRect().top < innerHeight) traer();
     else addEventListener("scroll", traer, { passive: true, once: true });
+    // La hoja ligera se adelanta cuando la página termina de cargar: con internet lento, el camión ya está ahí al bajar.
+    const adelantar = () => setTimeout(() => vivo && traerVistas("ligera").catch(() => {}), 600);
+    if (document.readyState === "complete") adelantar();
+    else addEventListener("load", adelantar, { once: true });
     addEventListener("scroll", pedir, { passive: true });
     document.addEventListener("click", alSaltar);
     addEventListener("resize", alCambiar);
@@ -190,6 +201,7 @@ export default function Ruta() {
       vivo = false;
       cancelAnimationFrame(cuadro);
       removeEventListener("scroll", traer);
+      removeEventListener("load", adelantar);
       removeEventListener("scroll", pedir);
       document.removeEventListener("click", alSaltar);
       removeEventListener("resize", alCambiar);

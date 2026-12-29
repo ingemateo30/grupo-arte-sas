@@ -7,7 +7,6 @@ export const empresa = {
   correo: "gerencia@grupoarte.co",
   direccion: "Cra 14a # 29a - 27",
   ciudad: "San\u00a0Gil, Santander",
-  horario: "Lunes a viernes, 8:00 a. m. a 6:00 p. m.",
   mision:
     "Proporcionar soluciones de transporte de carga eficientes y personalizadas, superando las expectativas de nuestros clientes mediante la excelencia y el compromiso con la innovación.",
   vision:

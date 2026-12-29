@@ -6,7 +6,7 @@ export const Placa = ({ children }) => <span className="placa">{placa(children)}
 export const CamionQuieto = () => (
   <div className="camion-quieto" aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/mula-chica.webp" alt="" width={716} height={191} />
+    <img src="/mula-chica.webp" alt="" width={716} height={207} />
   </div>
 );
 
@@ -19,7 +19,7 @@ export function Carril({ viaje: v }) {
       <div className="carril-via"><i style={{ transform: `scaleX(${parte})` }} /></div>
       <div className="carril-paso" style={{ transform: `translateX(${parte * 100}%)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/mula-chica.webp" alt="" width={716} height={191} />
+        <img src="/mula-chica.webp" alt="" width={716} height={207} />
       </div>
     </div>
   );

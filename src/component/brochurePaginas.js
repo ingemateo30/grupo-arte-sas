@@ -76,7 +76,6 @@ const Contacto = () => {
       <p><a href={whatsapp}>{empresa.telefono}</a></p>
       <p><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></p>
       <p>{empresa.direccion}, {empresa.ciudad}</p>
-      <p>{empresa.horario}</p>
       <div className="p-placa"><img src="/logo-recortado.png" alt="Grupo Arte SAS" /></div>
       <a className="p-qr" href={whatsapp}>Escríbanos por WhatsApp<img src="/qr-whatsapp.svg" alt="Código QR para escribir por WhatsApp" /></a>
     </article>

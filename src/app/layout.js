@@ -13,6 +13,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${titulos.variable} ${texto.variable}`}>
+      <head>
+        {/* Los televisores de 2020 y anteriores no conocen globalThis, y sin él nada en la página se mueve ni responde. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.globalThis||(window.globalThis=window)" }} />
+      </head>
       <body>{children}</body>
     </html>
   );

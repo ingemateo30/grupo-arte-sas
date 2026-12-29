@@ -5,8 +5,8 @@ import { elegir } from "./elegir";
 import { cargas, OTRA_CARGA } from "@/data/empresa";
 
 const comun = { alt: "Mula de lado con carpa negra, amarrada con cuerdas a un riel con cinta reflectiva" };
-const { props: { srcSet: entera, ...img } } = getImageProps({ ...comun, src: "/mula.webp", width: 3450, height: 1000, sizes: "100vw" });
-const { props: { srcSet: cola } } = getImageProps({ ...comun, src: "/mula-cola.webp", width: 1591, height: 1850, sizes: "165vw" });
+const { props: { srcSet: entera, ...img } } = getImageProps({ ...comun, src: "/mula.webp", width: 3200, height: 928, sizes: "100vw" });
+const { props: { srcSet: cola } } = getImageProps({ ...comun, src: "/mula-cola.webp", width: 1400, height: 1628, sizes: "165vw" });
 
 // Las cargas van escritas en la lona; cada una lleva al cotizador con esa opción elegida.
 export default function Cargas() {
@@ -19,8 +19,9 @@ export default function Cargas() {
     const imagen = mula.current.querySelector("img");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || seccion.current.getBoundingClientRect().top < innerHeight) return;
     classList.add("espera");
-    const ojo = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
+    // En un equipo lento llegan varios avisos juntos: el que vale es el último.
+    const ojo = new IntersectionObserver((avisos) => {
+      if (!avisos[avisos.length - 1].isIntersecting) return;
       ojo.disconnect();
       imagen.decode().catch(() => {}).then(() => classList.replace("espera", "llega"));
     }, { threshold: 0.4 });

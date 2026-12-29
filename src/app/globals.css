@@ -127,7 +127,7 @@ p { max-width: 58ch; text-wrap: pretty; }
 @keyframes temblar { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
 
 /* El aviso, como llega a un celular */
-.avisos { position: fixed; z-index: 60; top: calc(var(--nav) + 16px); right: 20px; width: min(410px, calc(100vw - 28px)); pointer-events: none; }
+.avisos { position: fixed; z-index: 60; top: calc(var(--nav) + 16px); right: 20px; width: 410px; max-width: calc(100vw - 28px); pointer-events: none; }
 .aviso-celular { position: relative; padding: 16px 46px 16px 78px; border-radius: 24px; background: #fff; color: var(--tinta); font-size: 1.05rem; line-height: 1.35; box-shadow: 0 18px 50px rgb(8 43 64 / .5); pointer-events: auto; animation: caer .55s cubic-bezier(.2, 1.2, .4, 1) both; }
 .aviso-celular svg { position: absolute; left: 16px; top: 18px; width: 46px; height: 46px; border-radius: 11px; background: var(--azul); }
 .aviso-quien { font-size: .95rem; color: #51626d; }
@@ -136,10 +136,12 @@ p { max-width: 58ch; text-wrap: pretty; }
 @keyframes caer { from { transform: translateY(-160%); } }
 
 /* Maneje usted: la misma vía, pero la mula hace caso */
-.maneje { position: relative; isolation: isolate; height: clamp(600px, calc(100 * var(--vh) - var(--nav)), 860px); background: var(--azul-hondo); color: #fff; overflow: hidden; }
+.maneje { position: relative; isolation: isolate; height: calc(100 * var(--vh) - var(--nav)); min-height: 540px; max-height: 940px; background: var(--azul-hondo); color: #fff; overflow: hidden; }
 .maneje canvas { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; }
-.maneje-texto { position: absolute; top: clamp(26px, 4.5vh, 50px); left: var(--lado); max-width: 640px; }
-.maneje-texto p { margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
+/* La esquina del título va más oscura: cuando el camión se sale, la vía pasa por debajo de las letras */
+.maneje::after { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; max-width: 1150px; height: 290px; background: radial-gradient(farthest-side at 0 0, rgb(6 30 46 / .72) 20%, rgb(6 30 46 / .4) 60%, transparent); pointer-events: none; }
+.maneje-texto { position: absolute; top: clamp(26px, 4.5vh, 50px); left: var(--lado); max-width: 780px; text-shadow: 0 1px 12px rgb(4 22 34 / .7); }
+.maneje-texto p { max-width: 640px; margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
 .maneje-mandos { position: absolute; left: 0; bottom: clamp(24px, 4.5vh, 46px); width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 0 var(--lado); }
 .maneje-mandos .velocimetro { margin-right: clamp(0px, 2vw, 28px); }
 .maneje-mandos .boton { min-height: 62px; padding: 0 34px; font-size: 1.15rem; }
@@ -154,7 +156,7 @@ p { max-width: 58ch; text-wrap: pretty; }
 
 /* Carpa: la mula de lado, con la carga escrita en la lona. La imagen cubre 17,25 m de largo por 5 m
    de alto y empieza 0,75 m detrás del remolque; de ahí salen todas las medidas */
-.carpa { position: relative; isolation: isolate; padding: clamp(30px, 3.4vw, 64px) 0 5vw; background: var(--azul); color: #fff; overflow: hidden; }
+.carpa { position: relative; isolation: isolate; padding-top: clamp(30px, 3.4vw, 64px); padding-bottom: 5vw; background: var(--azul); color: #fff; overflow: hidden; }
 .carpa-fondo { z-index: -3; object-fit: cover; object-position: 50% 60%; }
 .carpa::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(var(--azul), transparent 26%); }
 .carpa::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; z-index: -1; height: 8.8vw; border: solid #fff; border-width: 4px 0; background: repeating-linear-gradient(90deg, #fff 0 2.6vw, transparent 2.6vw 5vw) 0 62% / 100% 4px no-repeat, var(--rojo); }
@@ -328,6 +330,22 @@ p { max-width: 58ch; text-wrap: pretty; }
   .hero { --e: clamp(560px, min(calc(100 * var(--vh) - 112px), 64vw), 960px); }
 }
 
+/* En tabletas los botones se angostan un poco para que quepan en una sola fila */
+@media (min-width: 801px) and (max-width: 1000px) {
+  .maneje-mandos { gap: 10px; }
+  .maneje-mandos .velocimetro { margin-right: 6px; }
+  .maneje-mandos .boton { padding: 0 22px; font-size: 1.05rem; }
+}
+
+/* En portátiles la pregunta va más compacta, para que no tape la cabina */
+@media (min-width: 801px) and (max-height: 800px) {
+  .maneje-pregunta { bottom: 104px; padding: 14px 18px 10px; }
+  .maneje-pregunta h3 { font-size: 1.2rem; }
+  .maneje-pregunta ul { margin-top: 6px; }
+  .maneje-pregunta button { padding: 6px; }
+  .maneje-pregunta .senal { width: 64px; height: 64px; }
+}
+
 @media (max-width: 1100px) { .nav, .nav nav { gap: 18px; } }
 @media (max-width: 1000px) {
   .nav-menu { display: block; }
@@ -368,12 +386,13 @@ p { max-width: 58ch; text-wrap: pretty; }
   .velocimetro b { font-size: 2rem; }
   .ruta-cabeza { flex-direction: column; align-items: flex-start; }
   .avisos { top: 10px; right: 14px; }
-  .maneje { height: clamp(580px, calc(88 * var(--vh)), 720px); }
+  .maneje { height: calc(88 * var(--vh)); min-height: 580px; max-height: 720px; }
   .maneje-texto { right: var(--lado); }
   .maneje-texto p { font-size: 1.05rem; }
-  .maneje-mandos { bottom: 22px; padding-right: calc(var(--lado) + 68px); gap: 10px; }
-  .maneje-mandos .velocimetro { margin: 0; }
-  .maneje-mandos .boton { width: 100%; min-height: 54px; }
+  /* Los tres botones en una fila: así el camión tiene más espacio. A la derecha queda libre el lugar de WhatsApp */
+  .maneje-mandos { bottom: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-right: calc(var(--lado) + 62px); gap: 10px 8px; }
+  .maneje-mandos .velocimetro { grid-column: 1 / -1; justify-self: start; margin: 0; }
+  .maneje-mandos .boton { min-height: 62px; padding: 0 6px; border-radius: 20px; font-size: 1rem; line-height: 1.15; white-space: normal; }
   .maneje-pregunta { left: 14px; right: 14px; bottom: 22px; padding: 18px 14px 12px; }
   .maneje-mandos.preguntando { visibility: hidden; }
   .maneje-pregunta ul { justify-content: space-between; gap: 0; }
@@ -423,11 +442,11 @@ p { max-width: 58ch; text-wrap: pretty; }
   .ruta h2 { font-size: 1.6rem; }
   .velocimetro i { width: 34px; height: 34px; border-width: 5px; font-size: .85rem; }
   .velocimetro b { font-size: 1.4rem; }
-  .maneje { height: clamp(320px, calc(100 * var(--vh) - var(--nav)), 440px); }
+  .maneje { height: calc(100 * var(--vh) - var(--nav)); min-height: 320px; max-height: 440px; }
   .maneje-texto { top: 16px; }
   .maneje-texto p { display: none; }
-  .maneje-mandos { bottom: 16px; flex-wrap: nowrap; gap: 10px; padding: 0 76px 0 var(--lado); }
-  .maneje-mandos .boton { width: auto; min-height: 50px; padding: 0 20px; font-size: 1rem; white-space: nowrap; }
+  .maneje-mandos { bottom: 16px; display: flex; flex-wrap: nowrap; gap: 1.3vw; padding: 0 76px 0 var(--lado); }
+  .maneje-mandos .boton { min-height: 50px; padding: 0 2.2vw; border-radius: 99px; font-size: min(1rem, 2.4vw); white-space: nowrap; }
   .maneje-pregunta { left: auto; right: 84px; bottom: 8px; display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 20px; }
   .maneje-pregunta h3 { width: 130px; font-size: 1.2rem; }
   .maneje-pregunta ul { gap: 4px; margin: 0; }
@@ -442,6 +461,54 @@ p { max-width: 58ch; text-wrap: pretty; }
   .ruta-modo { top: 6px; right: var(--lado); bottom: auto; left: auto; min-height: 44px; }
   .whatsapp { right: 14px; bottom: 14px; width: 48px; height: 48px; }
   .whatsapp svg { width: 28px; }
+}
+
+/* Televisores de 2020 y 2021 (Chromium 68 a 78): no conocen clamp, min ni max y descartan la regla entera.
+   Aquí van medidas parecidas, sin topes */
+@supports not (width: max(1px, 2px)) {
+  :root { --lado: 5vw; }
+  h2 { font-size: calc(1.3rem + 2.6vw); }
+  .hacemos, .clientes, .cotizar { padding: calc(40px + 2.8vw) var(--lado); }
+  .ventana h3 button { font-size: 1.8rem; }
+  .ventana.activa h3 button { font-size: 2.6rem; }
+  .maneje-texto { top: 4.5vh; }
+  .carpa { padding-top: calc(16px + 2.4vw); }
+  .nosotros-texto { padding: calc(30px + 3vw) var(--lado); }
+  .clientes h2 { font-size: 2.2rem; }
+  .clientes ul { font: 700 calc(1rem + 4.2vw)/1.26 var(--titulos); }
+  .visor h1 { font-size: 2.6rem; }
+  @media (max-width: 860px) {
+    .hero { --e: calc(40 * var(--vh)); }
+    .hero h1 { font-size: 16.5vw; }
+    .ruta li { width: 90vw; }
+    .pildora { width: 118px; height: 248px; }
+  }
+  @media (min-width: 861px) {
+    .hero { --e: calc(100 * var(--vh) - 112px); }
+    .hero h1 { font-size: calc(var(--e) * .175); }
+    .hero-texto { padding-top: calc(4.2 * var(--vh)); }
+    .hero dl { padding-top: calc(2.4 * var(--vh)); }
+    .ventanas { height: calc(62 * var(--vh)); }
+    .ruta li { width: 620px; font-size: 19px; }
+    .ruta li h3 { font-size: calc(var(--h) * .042); }
+    .maneje-mandos { bottom: 4.5vh; }
+    .maneje-mandos .velocimetro { margin-right: 2vw; }
+    .sol { min-height: 45vw; }
+    .sol > div { width: 50vw; }
+  }
+}
+/* Hasta Chromium 83 tampoco funciona gap entre elementos en fila. Ninguno de esos conoce appearance; Safari se
+   aparta con su propia letra, porque allí gap sí funciona */
+@supports not ((appearance: none) or (font: -apple-system-body)) {
+  @media (min-width: 1001px) {
+    .nav > * + *, .nav nav a + a { margin-left: 26px; }
+    .acciones > *, .hero dl > div, .pie > *, .pie nav a { margin: 0 26px 10px 0; }
+    .hero dt, .ventana + .ventana, .maneje-mandos > * + *, .maneje-pregunta li + li { margin-left: 12px; }
+    .ruta-cabeza > * + *, .libro-control > * + * { margin-left: 3vw; }
+    .ruta li > * + * { margin-left: 1.55em; }
+    .velocimetro b { margin: 0 6px; }
+    .mula li { margin-right: .5em; }
+  }
 }
 
 /* Sin cqw no hay cómo medir las páginas del brochure: queda la descarga en PDF */
