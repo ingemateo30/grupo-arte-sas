@@ -5,6 +5,7 @@ import VisorBrochure from "@/component/visorBrochure";
 export const metadata = {
   title: "Brochure digital | Grupo Arte SAS",
   description: "Brochure digital de Grupo Arte SAS: qué hacemos, tipos de carga, seguridad en carretera y contacto.",
+  alternates: { canonical: "/brochure" },
 };
 
 export default function Brochure() {

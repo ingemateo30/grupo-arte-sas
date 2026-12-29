@@ -1,6 +1,7 @@
 // Única fuente de los datos de la empresa: la usan la web y el brochure.
 export const empresa = {
   nombre: "Grupo Arte SAS",
+  sitio: "https://www.grupoarte.co",
   nit: "901.210.905-1",
   telefono: "+57 315 364 6739",
   whatsapp: "573153646739",

@@ -9,12 +9,53 @@ import Avisos from "@/component/avisos";
 import Cargas from "@/component/cargas";
 import Cotizador from "@/component/cotizador";
 import Pie from "@/component/pie";
+import Caravana from "@/component/caravana";
 import { Portada, QuienesSomos } from "@/component/brochurePaginas";
 import { clientes, empresa } from "@/data/empresa";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+// Los datos de la empresa como los leen los buscadores.
+const ficha = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${empresa.sitio}/#empresa`,
+      name: "Grupo Arte",
+      legalName: empresa.nombre,
+      taxID: empresa.nit,
+      url: empresa.sitio,
+      logo: `${empresa.sitio}/logo-recortado.png`,
+      image: `${empresa.sitio}/opengraph-image.jpg`,
+      description: "Empresa de transporte de carga seca por carretera en Colombia.",
+      email: empresa.correo,
+      telephone: empresa.telefono,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: empresa.direccion,
+        addressLocality: "San Gil",
+        addressRegion: "Santander",
+        addressCountry: "CO",
+      },
+      areaServed: { "@type": "Country", name: "Colombia" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${empresa.sitio}/#sitio`,
+      url: empresa.sitio,
+      name: "Grupo Arte",
+      alternateName: empresa.nombre,
+      inLanguage: "es-CO",
+      publisher: { "@id": `${empresa.sitio}/#empresa` },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ficha) }} />
       <Navbar />
       <main>
         <Hero />
@@ -40,6 +81,15 @@ export default function Home() {
             <h3>Valores</h3>
             <p>Compromiso, puntualidad, innovación y excelencia.</p>
           </div>
+        </section>
+
+        <section className="llamado" aria-labelledby="llamado-titulo">
+          <h2 id="llamado-titulo">¿Tiene camión? Ruede con nosotros</h2>
+          <div>
+            <p>Toque el suyo, díganos dónde está y la oficina le responde.</p>
+            <Link className="boton rojo" href="/vincule-su-vehiculo">Vincular mi vehículo</Link>
+          </div>
+          <Caravana cada={(t, camion) => <Link href={`/vincule-su-vehiculo#${t.id}`}>{camion}</Link>} />
         </section>
 
         <section className="clientes">

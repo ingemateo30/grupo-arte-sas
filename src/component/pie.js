@@ -9,6 +9,7 @@ export default function Pie() {
       <nav aria-label="Pie de página">
         <Link href="/#que-hacemos">Qué hacemos</Link>
         <Link href="/#nosotros">Nosotros</Link>
+        <Link href="/vincule-su-vehiculo">Vincule su camión</Link>
         <Link href="/brochure">Brochure</Link>
         <Link href="/#cotizar">Cotizar</Link>
         {process.env.PORTAL && <Link href="/ingreso">Ingresar</Link>}

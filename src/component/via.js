@@ -336,7 +336,7 @@ export function hacerSuelo() {
       fundido = 0;
       if (nivel > 1) allanar();
     },
-    /** Hace las texturas, de a una para no trabar la página, y trae el relieve. Donde no abra WebP, quedan solo las curvas de nivel. */
+    /** Hace las texturas, de a un paso para no trabar la página, y trae el relieve. Donde no abra WebP, quedan solo las curvas de nivel. */
     async traer() {
       const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
       const llega = abrir("/relieve.webp").catch(() => abrir("/curvas.svg")).catch(() => null);
@@ -345,7 +345,11 @@ export function hacerSuelo() {
       for (const [nombre, hacer] of Object.entries({ asfalto, rayas: pintura, talud: tierra, berma: () => gravilla(16000), suelta: () => gravilla(2600) })) {
         await pausa(0);
         const t = hacer();
-        nuevas[nombre] = [t, correr(t, 9), correr(t, 24)].map((x) => s.createPattern(enLienzo(x), "repeat"));
+        nuevas[nombre] = [];
+        for (const cuanto of [0, 9, 24]) {
+          await pausa(0);
+          nuevas[nombre].push(s.createPattern(enLienzo(cuanto ? correr(t, cuanto) : t), "repeat"));
+        }
       }
       grava = enLienzo(grano());
       // Si el relieve ya casi llega, las losas se pintan una vez y no dos.

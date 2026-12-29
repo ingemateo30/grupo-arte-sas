@@ -111,6 +111,7 @@ export default function Ruta() {
 
     const pintar = (ahora) => {
       cuadro = 0;
+      if (!seccion.current) return; // acaban de pasar a otra página
       const r = seccion.current.getBoundingClientRect();
       const fuera = r.bottom < -200 || r.top > innerHeight + 200;
       const meta = quieta ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));

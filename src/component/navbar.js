@@ -8,6 +8,7 @@ const enlaces = [
   ["Cómo trabajamos", "/#ruta"],
   ["Nosotros", "/#nosotros"],
   ["Sostenibilidad", "/#sostenibilidad"],
+  ["Vincule su camión", "/vincule-su-vehiculo"],
   ["Brochure", "/brochure"],
   ...(process.env.PORTAL ? [["Ingresar", "/ingreso"]] : []),
 ];

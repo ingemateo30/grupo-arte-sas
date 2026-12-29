@@ -260,11 +260,11 @@ export default function Maneje() {
       ritmo.desde ||= ahora;
       if (ahora - ritmo.desde < 1200) return;
       const n = ritmo.tiempos.push(ms);
-      if (n < 45 && (n < 8 || ahora - ritmo.desde < 2200)) return;
+      if (n < 45 && (n < 8 || ahora - ritmo.desde < 1900)) return;
       const medio = ritmo.tiempos.sort((a, b) => a - b)[n >> 1];
       const { calidad, previo } = ritmo;
       Object.assign(ritmo, { tiempos: [], desde: ahora - 1200 });
-      if (medio > 29) ritmo.racha = Math.max(0, ritmo.racha) + (medio > 60 ? 3 : 1);
+      if (medio > 29) ritmo.racha = Math.max(0, ritmo.racha) + (medio > 60 ? 3 : medio > 38 ? 2 : 1);
       else ritmo.racha = medio < 20 ? Math.min(0, ritmo.racha) - 1 : 0;
       // Si con las sombras de las nubes ya no alcanza, se quitan.
       if (ritmo.racha > 1 || (ritmo.holgado && medio > 20.5)) ritmo.holgado = false;
@@ -284,6 +284,7 @@ export default function Maneje() {
 
     const vivir = (ahora) => {
       cuadro = visible ? requestAnimationFrame(vivir) : 0;
+      if (!lienzo.current) return; // acaban de pasar a otra página
       const ms = antes ? ahora - antes : 16;
       antes = ahora;
       entrar();
@@ -306,7 +307,7 @@ export default function Maneje() {
     };
     // Antes de que se vea, el suelo se va adelantando de a una losa por cuadro.
     const ensayar = () => { if (!visible && lienzo.current && pintar()) requestAnimationFrame(ensayar); };
-    // Todo se alista una pantalla antes de llegar, y solo se mueve mientras se ve.
+    // Todo se alista desde varias pantallas antes, para que al llegar ya ande, y solo se mueve mientras se ve.
     // En un equipo lento llegan varios avisos juntos: el que vale es el último.
     const seVe = (avisos) => avisos[avisos.length - 1].isIntersecting;
     const alistar = new IntersectionObserver((avisos) => {
@@ -316,7 +317,7 @@ export default function Maneje() {
       encuadrar(Infinity);
       suelo.traer().then(ensayar);
       traer();
-    }, { rootMargin: "100% 0px" });
+    }, { rootMargin: "250% 0px" });
     // Se mueve también en equipos con las animaciones apagadas: aquí manejar es el contenido, y «Pararlo» lo detiene.
     const mirar = new IntersectionObserver((avisos) => {
       visible = seVe(avisos);
@@ -341,7 +342,7 @@ export default function Maneje() {
   };
 
   return (
-    <section id="maneje" className="maneje" ref={seccion}>
+    <section id="maneje" className={modo === "para" ? "maneje quieto" : "maneje"} ref={seccion}>
       <canvas ref={lienzo} aria-hidden="true" />
       <div className="maneje-texto" ref={texto}>
         <h2>Maneje usted el camión</h2>

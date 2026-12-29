@@ -140,6 +140,9 @@ p { max-width: 58ch; text-wrap: pretty; }
 .maneje canvas { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; }
 /* La esquina del título va más oscura: cuando el camión se sale, la vía pasa por debajo de las letras */
 .maneje::after { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; max-width: 1150px; height: 290px; background: radial-gradient(farthest-side at 0 0, rgb(6 30 46 / .72) 20%, rgb(6 30 46 / .4) 60%, transparent); pointer-events: none; }
+/* Parado en una bajada, la raya blanca puede quedar detrás del texto: ahí se oscurece otro poco */
+.maneje::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; max-width: 1150px; height: 300px; background: radial-gradient(farthest-side at 0 0, rgb(6 30 46 / .86) 55%, rgb(6 30 46 / .7) 72%, transparent); opacity: 0; transition: opacity .7s; pointer-events: none; }
+.maneje.quieto::before { opacity: 1; }
 .maneje-texto { position: absolute; top: clamp(26px, 4.5vh, 50px); left: var(--lado); max-width: 780px; text-shadow: 0 1px 12px rgb(4 22 34 / .7); }
 .maneje-texto p { max-width: 640px; margin-top: 10px; font-size: 1.15rem; line-height: 1.45; }
 .maneje-mandos { position: absolute; left: 0; bottom: clamp(24px, 4.5vh, 46px); width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 0 var(--lado); }
@@ -236,6 +239,63 @@ p { max-width: 58ch; text-wrap: pretty; }
 .remesa .boton:focus-visible, .remesa a:focus-visible { outline-color: var(--azul); }
 .remesa a { font-weight: 600; color: var(--azul); text-decoration: underline; }
 .ancho { grid-column: 1 / -1; }
+
+/* Vincule su vehículo. Los camiones van a escala: --m es lo que mide un metro en la pantalla */
+.caravana { --m: 1.18vw; position: relative; display: flex; align-items: flex-end; padding: 0 0 3.6em; isolation: isolate; }
+.caravana::before { content: ""; position: absolute; left: calc(var(--lado) * -1); right: calc(var(--lado) * -1); bottom: 0; height: calc(3.6em + .75 * var(--m)); z-index: -1; background: var(--rojo); border-top: 4px solid #fff; }
+.caravana li { flex: none; width: calc(var(--a) * var(--m)); }
+.caravana a, .caravana label { position: relative; display: block; cursor: pointer; text-align: center; }
+.caravana img { width: 100%; height: calc(5 * var(--m)); transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+.caravana span { position: absolute; top: 100%; left: 50%; padding: .1em .8em; border-radius: 99px; transform: translate(-50%, .55em); color: #fff; font-weight: 600; font-size: 1.05rem; white-space: nowrap; transition: background .2s, color .2s; }
+.caravana a:hover img, .caravana label:hover img { transform: translateX(calc(.5 * var(--m))); }
+.caravana a:hover span, .caravana label:hover span { background: #fff; color: var(--rojo); }
+.caravana input { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.caravana input:focus-visible ~ span, .caravana a:focus-visible span { outline: 3px solid #fff; outline-offset: 2px; }
+.caravana .otro { width: 5.5em; }
+.caravana .otro label { height: 3em; }
+.escogida li:not(.suyo) img { opacity: .5; }
+.caravana .suyo span { background: #fff; color: var(--rojo); }
+.llamado { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: end; gap: 0 6vw; padding: clamp(50px, 5vw, 84px) var(--lado) 0; background: linear-gradient(#fff, #cbd8df); overflow: hidden; }
+.llamado h2 { color: var(--azul); }
+.llamado p { font-size: 1.2rem; }
+.llamado .boton { margin-top: 18px; }
+.llamado .caravana { grid-column: 1 / -1; margin-top: 34px; }
+
+.vinculo { padding-bottom: 5vw; background: linear-gradient(#cbd8df, #fff 60%); }
+.vinculo-tipo { position: relative; isolation: isolate; padding: clamp(28px, 3vw, 52px) var(--lado) 0; background: var(--azul); color: #fff; overflow: hidden; }
+.vinculo-fondo { z-index: -2; object-fit: cover; object-position: 50% 70%; }
+/* La foto va un poco oscura para que las letras se lean */
+.vinculo-tipo::before, .sin-via::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; background: rgb(10 63 94 / .45); }
+.vinculo h1 { font-size: clamp(2.4rem, 4.8vw, 4.6rem); }
+.vinculo-tipo > p { margin-top: 12px; font-size: 1.2rem; }
+.vinculo .caravana { --m: 1.06vw; }
+.vinculo-tipo h2 { margin-top: 20px; font: 600 1.2rem/1.4 var(--font-texto), Arial, sans-serif; }
+.patio { --m: min(4.7vw, 9vh); position: relative; height: calc(5.1 * var(--m)); margin-top: 10px; border-bottom: 8px solid var(--rojo); overflow: hidden; }
+.camion-lado { position: absolute; bottom: calc(-.17 * var(--m)); left: 50%; width: calc(var(--a) * var(--m)); height: calc(5 * var(--m)); margin-left: calc(var(--a) * var(--m) / -2); }
+.camion-lado img { width: 100%; height: 100%; max-width: none; }
+.camion-lado b { position: absolute; left: calc(var(--l0) * var(--m)); bottom: calc((var(--lz) + .3) * var(--m)); width: calc((var(--l1) - var(--l0)) * var(--m)); padding-right: calc(.7 * var(--m)); font: 700 calc(1.15 * var(--m))/1 var(--titulos); color: #f1efe9; text-align: right; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; transform: translateY(50%); -webkit-mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); }
+.camion-lado .vacia { opacity: .42; }
+.camion-lado i { --d: calc(var(--r) * 1.536 * var(--m)); position: absolute; visibility: hidden; left: calc(var(--x) * var(--m) - var(--d) / 2); bottom: calc((var(--r) + .3) * var(--m) - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: url("/llanta.webp") 0 0 / 100% 100%; }
+.camion-lado .delantera { background-image: url("/llanta-delantera.webp"); }
+.camion-lado.espera { transform: translateX(-200vw); }
+/* El que llega espera un momento, para no alcanzar al que va saliendo */
+.camion-lado.llega { animation: llegar 2.2s .35s cubic-bezier(.2, .7, .25, 1) both; }
+.camion-lado.sale { animation: salir 1.3s cubic-bezier(.5, 0, .9, .5) both; }
+.camion-lado.llega i { animation: rodar-llega 2.2s .35s cubic-bezier(.2, .7, .25, 1) both; }
+.camion-lado.sale i { animation: rodar-sale 1.3s cubic-bezier(.5, 0, .9, .5) both; }
+/* Entran y salen 26 m: las vueltas de cada llanta son 26 entre 2π y entre su radio */
+@keyframes llegar { from { transform: translateX(calc(-26 * var(--m))); } }
+@keyframes salir { to { transform: translateX(calc(26 * var(--m))); } }
+@keyframes rodar-llega { from { transform: rotate(calc(-4.138turn / var(--r))); visibility: visible; } }
+@keyframes rodar-sale { from { visibility: visible; } to { transform: rotate(calc(4.138turn / var(--r))); visibility: visible; } }
+.vinculo .remesa { width: 90vw; max-width: 980px; margin: 0 auto; border-radius: 0 0 6px 6px; }
+.remesa .placa { width: 6.6em; min-height: 48px; margin-top: 6px; padding: 0 .3em; border: 3px solid var(--tinta); border-radius: 7px; font: 700 1.55rem/1.2 var(--titulos); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+
+/* Página que no existe */
+.sin-via { position: relative; isolation: isolate; padding: 16vh var(--lado) 20vh; background: var(--azul); color: #fff; }
+.sin-via-fondo { z-index: -2; object-fit: cover; }
+.sin-via h1 { font-size: clamp(3rem, 8vw, 7rem); }
+.sin-via p { margin-top: 14px; font-size: 1.3rem; }
 
 /* Pie */
 .pie { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 40px var(--lado) 48px; border-top: 10px solid var(--rojo); background: var(--carpa); color: #fff; }
@@ -359,8 +419,10 @@ p { max-width: 58ch; text-wrap: pretty; }
   .maneje-pregunta .senal { width: 64px; height: 64px; }
 }
 
-@media (max-width: 1100px) { .nav, .nav nav { gap: 18px; } }
-@media (max-width: 1000px) {
+@media (min-width: 1141px) and (max-width: 1270px) {
+  .nav, .nav nav { gap: 16px; }
+}
+@media (max-width: 1140px) {
   .nav-menu { display: block; }
   .nav { gap: 16px; }
   .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 14px var(--lado) 24px; background: #fff; border-bottom: 3px solid var(--rojo); font-size: 1.3rem; }
@@ -378,6 +440,29 @@ p { max-width: 58ch; text-wrap: pretty; }
   .hero dl { flex-direction: column; gap: 8px; }
   .hero dd { min-width: 3.3em; }
   .hero dt { width: auto; }
+}
+
+/* En pantallas angostas los camiones van de a dos, cada uno en su pedazo de vía */
+@media (max-width: 860px) {
+  .llamado { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
+  .llamado p { margin-top: 14px; }
+  .vinculo .caravana { --m: 2.4vw; }
+  .caravana { --m: 2.4vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; padding: 0; }
+  .caravana::before { display: none; }
+  .caravana li { position: relative; width: auto; }
+  .caravana a, .caravana label { padding-bottom: 2.5em; }
+  .caravana a::before, .caravana label::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: calc(2.5em + .75 * var(--m)); z-index: -1; background: var(--rojo); border-top: 3px solid #fff; }
+  .caravana img { width: calc(var(--a) * var(--m)); margin: 0 auto; }
+  .caravana span { top: auto; bottom: 0; transform: translate(-50%, -.42em); }
+  .caravana .otro { grid-column: 1 / -1; width: auto; }
+  .caravana .otro label { height: auto; padding-bottom: 2.9em; }
+  .vinculo-tipo { padding-bottom: 30px; }
+  .patio { --m: 5.6vw; }
+}
+@media (max-width: 560px) {
+  .patio { --m: 11vw; }
+  .camion-lado { left: auto; right: 0; margin-left: 0; }
+  .camion-lado b { padding-right: calc(.4 * var(--m)); font-size: var(--m); }
 }
 
 @media (max-width: 800px) {
@@ -490,6 +575,9 @@ p { max-width: 58ch; text-wrap: pretty; }
   .clientes h2 { font-size: 2.2rem; }
   .clientes ul { font: 700 calc(1rem + 4.2vw)/1.26 var(--titulos); }
   .visor h1 { font-size: 2.6rem; }
+  .vinculo h1 { font-size: calc(1.3rem + 2.8vw); }
+  .sin-via h1 { font-size: calc(1.8rem + 4.4vw); }
+  .vinculo-tipo, .llamado { padding-top: 50px; padding-left: var(--lado); padding-right: var(--lado); }
   @media (max-width: 860px) {
     .hero { --e: calc(40 * var(--vh)); }
     .hero h1 { font-size: 16.5vw; }
@@ -497,6 +585,7 @@ p { max-width: 58ch; text-wrap: pretty; }
     .pildora { width: 118px; height: 248px; }
   }
   @media (min-width: 861px) {
+    .patio { --m: 4.7vw; }
     .hero { --e: calc(100 * var(--vh) - 112px); }
     .hero h1 { font-size: calc(var(--e) * .175); }
     .hero-texto { padding-top: calc(4.2 * var(--vh)); }
@@ -513,8 +602,10 @@ p { max-width: 58ch; text-wrap: pretty; }
 /* Hasta Chromium 83 tampoco funciona gap entre elementos en fila. Ninguno de esos conoce appearance; Safari se
    aparta con su propia letra, porque allí gap sí funciona */
 @supports not ((appearance: none) or (font: -apple-system-body)) {
+  @media (min-width: 1141px) {
+    .nav > * + *, .nav nav a + a { margin-left: 1.7vw; }
+  }
   @media (min-width: 1001px) {
-    .nav > * + *, .nav nav a + a { margin-left: 26px; }
     .acciones > *, .hero dl > div, .pie > *, .pie nav a { margin: 0 26px 10px 0; }
     .hero dt, .ventana + .ventana, .maneje-mandos > * + *, .maneje-pregunta li + li { margin-left: 12px; }
     .ruta-cabeza > * + *, .libro-control > * + * { margin-left: 3vw; }
