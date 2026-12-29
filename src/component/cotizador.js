@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { cargas, empresa, enlaceCorreo, enlaceWhatsapp, OTRA_CARGA } from "@/data/empresa";
+import Ciudad from "./ciudad";
 
 export default function Cotizador() {
   const [carga, setCarga] = useState("");
   const [solicitud, setSolicitud] = useState("");
   const otra = carga === OTRA_CARGA;
+  const olvidar = () => setSolicitud(""); // si cambia algo, la que ya envió no es la misma
 
   useEffect(() => {
     const oir = (e) => {
@@ -45,13 +47,13 @@ export default function Cotizador() {
           <span>{empresa.direccion}, {empresa.ciudad}</span>
         </address>
       </div>
-      <form className="remesa" onSubmit={enviar} onChange={() => setSolicitud("")}>
+      <form className="remesa" onSubmit={enviar} onChange={olvidar}>
         <div className="remesa-cabeza">
           <strong>Solicitud de cotización</strong>
           <span>{empresa.nombre}<br />NIT {empresa.nit}</span>
         </div>
-        <label>Origen<input name="origen" required placeholder="Ciudad de cargue" /></label>
-        <label>Destino<input name="destino" required placeholder="Ciudad de entrega" /></label>
+        <Ciudad name="origen" titulo="Origen" ejemplo="Ciudad de cargue" alElegir={olvidar} />
+        <Ciudad name="destino" titulo="Destino" ejemplo="Ciudad de entrega" alElegir={olvidar} />
         <label className={otra ? undefined : "ancho"}>Tipo de carga
           <select name="carga" required value={carga} onChange={(e) => setCarga(e.target.value)}>
             <option value="">Elija una</option>
