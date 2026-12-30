@@ -176,10 +176,12 @@ export default function Viaje({ yo, id }) {
             <div>
               <h2>{v.conductor.nombre}</h2>
               <p>Cédula {miles(Number(v.conductor.cedula)) || v.conductor.cedula}<br /><Vence que={`Licencia ${v.conductor.licencia || ""}`.trim()} dia={v.conductor.licencia_vence} /></p>
-              <div className="acciones">
-                <a className="boton linea" href={enlaceTel(v.conductor.telefono)}>Llamar a {primer}</a>
-                {oficina && <a className="boton linea" href={enlaceChat(v.conductor.telefono)} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-              </div>
+              {v.conductor.telefono ? (
+                <div className="acciones">
+                  <a className="boton linea" href={enlaceTel(v.conductor.telefono)}>Llamar a {primer}</a>
+                  {oficina && <a className="boton linea" href={enlaceChat(v.conductor.telefono)} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+                </div>
+              ) : <p>Sin celular en el registro</p>}
               {oficina && v.conductor.contacto && <p>En una emergencia: {v.conductor.contacto}</p>}
             </div>
             <div>

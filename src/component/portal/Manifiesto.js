@@ -93,8 +93,9 @@ export default function Manifiesto({ cuenta, alTraer, alRegistrar }) {
     <section className="manifiesto" aria-busy={ocupado}>
       <form className="manifiesto-buscar" onSubmit={buscar}>
         <label>Número del manifiesto<input name="numero" required maxLength={20} autoComplete="off" autoCapitalize="characters" spellCheck={false} /></label>
-        <button className="boton azul" disabled={ocupado}>{ocupado ? "Consultando el RNDC…" : "Traer los datos"}</button>
+        <button className="boton azul" disabled={ocupado}>{ocupado ? "Consultando…" : "Traer los datos"}</button>
       </form>
+      {cuenta.ambiente === "ejemplo" && <p className="manifiesto-pie">Son manifiestos de ejemplo: pruebe con el 2048, el 2049, el 2050 o el 1990. <Link href="/oficina/rndc">Conectar el RNDC</Link></p>}
       {cuenta.ambiente === "pruebas" && <p className="manifiesto-pie">Está conectado al RNDC de prueba, que tiene datos viejos. <Link href="/oficina/rndc">Cambiar al real</Link></p>}
       {error && <p role="alert">{error}</p>}
       <div aria-live="polite">

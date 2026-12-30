@@ -92,7 +92,7 @@ function Alerta({ n, viaje: v, enLista, alAtender }) {
       </div>
       <div className="alerta-acciones">
         {n.tipo === "peligro" && <a href="tel:%23767">Policía de Carreteras, #767</a>}
-        <a href={enlaceTel(v.conductor.telefono)}>Llamar a {v.conductor.nombre.split(" ")[0]}</a>
+        {v.conductor.telefono && <a href={enlaceTel(v.conductor.telefono)}>Llamar a {v.conductor.nombre.split(" ")[0]}</a>}
         {enLista && <a href={`/viajes/${v.id}`}>Ver el viaje</a>}
         {!abierta && <button type="button" onClick={() => setAbierta(true)}>Atender</button>}
       </div>
