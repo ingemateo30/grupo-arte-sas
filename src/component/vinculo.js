@@ -8,21 +8,22 @@ import Ciudad from "./ciudad";
 
 const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Un vehículo de lado, a escala, con la placa pintada en la carpa. */
+/** Un vehículo de lado, a escala, con la placa pintada atrás y en la puerta. */
 function Camion({ id, clase, placa, alSalir }) {
   const [lista, setLista] = useState(false);
-  const { ancho, llantas, giran = 1, radio, lona: [desde, hasta, alto] } = tipos.find((t) => t.id === id);
+  const { ancho, llantas, giran = 1, radio, rin, caja, atras: [desde, hasta, alto, letra], puerta } = tipos.find((t) => t.id === id);
   return (
     <div
       className={`camion-lado ${clase === "llega" && !lista ? "espera" : clase}`}
-      style={{ "--a": ancho, "--r": radio, "--l0": desde, "--l1": hasta, "--lz": alto }}
+      style={{ "--a": ancho, "--r": radio, "--rin": rin }}
       onAnimationEnd={clase === "sale" ? alSalir : undefined}
     >
       <Image
-        src={`/vehiculos/${id}.webp`} alt="" width={Math.round(ancho * 110)} height={550}
-        sizes={`(max-width: 860px) ${Math.round(ancho * 11)}vw, ${Math.round(ancho * 4.7)}vw`} loading="eager" onLoad={() => setLista(true)}
+        src={`/vehiculos/${id}.webp`} alt="" width={Math.round(ancho * 120)} height={600}
+        sizes={`(max-width: 860px) ${Math.round(ancho * 8.3)}vw, ${Math.round(ancho * 4.7)}vw`} loading="eager" onLoad={() => setLista(true)}
       />
-      <b className={placa ? undefined : "vacia"}>{placa || "Su placa"}</b>
+      <b className={placa ? `en-${caja}` : `en-${caja} vacia`} style={{ "--l0": desde, "--l1": hasta, "--lz": alto, "--lh": letra }}>{placa || "Su placa"}</b>
+      {placa && <em style={{ "--x": puerta[0], "--lz": puerta[1] }}>{placa}</em>}
       {llantas.map((x, i) => <i key={x} className={i < llantas.length - giran ? undefined : "delantera"} style={{ "--x": x }} />)}
     </div>
   );

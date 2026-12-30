@@ -241,12 +241,13 @@ p { max-width: 58ch; text-wrap: pretty; }
 .ancho { grid-column: 1 / -1; }
 
 /* Vincule su vehículo. Los camiones van a escala: --m es lo que mide un metro en la pantalla */
-.caravana { --m: 1.18vw; position: relative; display: flex; align-items: flex-end; padding: 0 0 3.6em; isolation: isolate; }
+.caravana { --m: 1.14vw; position: relative; display: flex; align-items: flex-end; padding: 0 0 3.6em; isolation: isolate; }
 .caravana::before { content: ""; position: absolute; left: calc(var(--lado) * -1); right: calc(var(--lado) * -1); bottom: 0; height: calc(3.6em + .75 * var(--m)); z-index: -1; background: var(--rojo); border-top: 4px solid #fff; }
 .caravana li { flex: none; width: calc(var(--a) * var(--m)); }
 .caravana a, .caravana label { position: relative; display: block; cursor: pointer; text-align: center; }
 .caravana img { width: 100%; height: calc(5 * var(--m)); transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
 .caravana span { position: absolute; top: 100%; left: 50%; padding: .1em .8em; border-radius: 99px; transform: translate(-50%, .55em); color: #fff; font-weight: 600; font-size: 1.05rem; white-space: nowrap; transition: background .2s, color .2s; }
+.caravana small { font-weight: 400; font-size: .84em; opacity: .85; }
 .caravana a:hover img, .caravana label:hover img { transform: translateX(calc(.5 * var(--m))); }
 .caravana a:hover span, .caravana label:hover span { background: #fff; color: var(--rojo); }
 .caravana input { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -268,15 +269,21 @@ p { max-width: 58ch; text-wrap: pretty; }
 .vinculo-tipo::before, .sin-via::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; background: rgb(10 63 94 / .45); }
 .vinculo h1 { font-size: clamp(2.4rem, 4.8vw, 4.6rem); }
 .vinculo-tipo > p { margin-top: 12px; font-size: 1.2rem; }
-.vinculo .caravana { --m: 1.06vw; }
+.vinculo .caravana { --m: 1.025vw; }
 .vinculo-tipo h2 { margin-top: 20px; font: 600 1.2rem/1.4 var(--font-texto), Arial, sans-serif; }
 .patio { --m: min(4.7vw, 9vh); position: relative; height: calc(5.1 * var(--m)); margin-top: 10px; border-bottom: 8px solid var(--rojo); overflow: hidden; }
 .camion-lado { position: absolute; bottom: calc(-.17 * var(--m)); left: 50%; width: calc(var(--a) * var(--m)); height: calc(5 * var(--m)); margin-left: calc(var(--a) * var(--m) / -2); }
 .camion-lado img { width: 100%; height: 100%; max-width: none; }
-.camion-lado b { position: absolute; left: calc(var(--l0) * var(--m)); bottom: calc((var(--lz) + .3) * var(--m)); width: calc((var(--l1) - var(--l0)) * var(--m)); padding-right: calc(.7 * var(--m)); font: 700 calc(1.15 * var(--m))/1 var(--titulos); color: #f1efe9; text-align: right; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; transform: translateY(50%); -webkit-mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); }
+.camion-lado b { position: absolute; left: calc(var(--l0) * var(--m)); bottom: calc((var(--lz) + .3) * var(--m)); width: calc((var(--l1) - var(--l0)) * var(--m)); font: 700 calc(var(--lh) * var(--m))/1 var(--titulos); color: #f1efe9; text-align: center; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; transform: translateY(50%); }
+/* La pintura sigue los pliegues de la carpa y los canales del contenedor */
+.camion-lado .en-carpa, .camion-lado .en-contenedor { padding-right: calc(.7 * var(--m)); text-align: right; }
+.camion-lado .en-carpa { -webkit-mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .66) calc(.28 * var(--m)), #000 calc(.5636 * var(--m))); }
+.camion-lado .en-contenedor { -webkit-mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .72) calc(.139 * var(--m)), #000 calc(.278 * var(--m))); mask: repeating-linear-gradient(90deg, #000 0, rgb(0 0 0 / .72) calc(.139 * var(--m)), #000 calc(.278 * var(--m))); }
+.camion-lado .en-furgon, .camion-lado .en-estacas { color: #14252f; }
 .camion-lado .vacia { opacity: .42; }
-.camion-lado i { --d: calc(var(--r) * 1.536 * var(--m)); position: absolute; visibility: hidden; left: calc(var(--x) * var(--m) - var(--d) / 2); bottom: calc((var(--r) + .3) * var(--m) - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: url("/llanta.webp") 0 0 / 100% 100%; }
-.camion-lado .delantera { background-image: url("/llanta-delantera.webp"); }
+.camion-lado em { position: absolute; left: calc(var(--x) * var(--m)); bottom: calc((var(--lz) + .3) * var(--m)); padding: 0 .35em; border-radius: calc(.02 * var(--m)); background: #ecebe4; box-shadow: 0 0 0 1px rgb(20 37 47 / .3); color: #14252f; font: 700 calc(.17 * var(--m))/1.3 var(--titulos); letter-spacing: .05em; white-space: nowrap; transform: translate(-50%, 50%); }
+.camion-lado i { --d: calc(var(--r) * 1.536 * var(--m)); position: absolute; visibility: hidden; left: calc(var(--x) * var(--m) - var(--d) / 2); bottom: calc((var(--r) + .3) * var(--m) - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: url("/vehiculos/llantas.webp") calc(var(--rin) * 25%) 0 / 500% 200%; }
+.camion-lado .delantera { background-position-y: 100%; }
 .camion-lado.espera { transform: translateX(-200vw); }
 /* El que llega espera un momento, para no alcanzar al que va saliendo */
 .camion-lado.llega { animation: llegar 2.2s .35s cubic-bezier(.2, .7, .25, 1) both; }
@@ -442,27 +449,35 @@ p { max-width: 58ch; text-wrap: pretty; }
   .hero dt { width: auto; }
 }
 
+@media (max-width: 1180px) {
+  .caravana span { padding: .1em .4em; font-size: .92rem; }
+  .caravana small { display: none; }
+}
+
 /* En pantallas angostas los camiones van de a dos, cada uno en su pedazo de vía */
 @media (max-width: 860px) {
   .llamado { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
   .llamado p { margin-top: 14px; }
-  .vinculo .caravana { --m: 2.4vw; }
-  .caravana { --m: 2.4vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; padding: 0; }
+  .vinculo .caravana { --m: 2.3vw; }
+  .caravana { --m: 2.3vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; padding: 0; }
   .caravana::before { display: none; }
   .caravana li { position: relative; width: auto; }
   .caravana a, .caravana label { padding-bottom: 2.5em; }
   .caravana a::before, .caravana label::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: calc(2.5em + .75 * var(--m)); z-index: -1; background: var(--rojo); border-top: 3px solid #fff; }
   .caravana img { width: calc(var(--a) * var(--m)); margin: 0 auto; }
-  .caravana span { top: auto; bottom: 0; transform: translate(-50%, -.42em); }
+  .caravana span { top: auto; bottom: 0; padding: .1em .5em; font-size: 1.05rem; transform: translate(-50%, -.42em); }
+  .caravana small { display: inline; font-size: .76em; }
   .caravana .otro { grid-column: 1 / -1; width: auto; }
   .caravana .otro label { height: auto; padding-bottom: 2.9em; }
   .vinculo-tipo { padding-bottom: 30px; }
-  .patio { --m: 5.6vw; }
+  .patio { --m: 5.2vw; }
+}
+@media (max-width: 350px) {
+  .caravana small { display: none; }
 }
 @media (max-width: 560px) {
-  .patio { --m: 11vw; }
-  .camion-lado { left: auto; right: 0; margin-left: 0; }
-  .camion-lado b { padding-right: calc(.4 * var(--m)); font-size: var(--m); }
+  .patio { --m: 8.3vw; } /* así cabe entero el cuatro manos */
+  .camion-lado { left: auto; right: -2vw; margin-left: 0; }
 }
 
 @media (max-width: 800px) {

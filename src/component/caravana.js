@@ -9,8 +9,8 @@ export default function Caravana({ cada, escogido, children }) {
         <li key={t.id} className={t.id === escogido ? "suyo" : undefined} style={{ "--a": t.ancho }}>
           {cada(t, (
             <>
-              <Image src={`/vehiculos/${t.id}.webp`} alt="" width={Math.round(t.ancho * 110)} height={550} sizes="(max-width: 860px) 44vw, 24vw" />
-              <span>{t.nombre}</span>
+              <Image src={`/vehiculos/${t.id}.webp`} alt="" width={Math.round(t.ancho * 120)} height={600} sizes="(max-width: 860px) 44vw, 24vw" />
+              <span>{t.nombre} <small>{t.ejes}</small></span>
             </>
           ))}
         </li>
