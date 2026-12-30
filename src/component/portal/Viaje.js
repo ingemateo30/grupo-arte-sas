@@ -196,7 +196,7 @@ export default function Viaje({ yo, id }) {
 
           <section className="carga">
             <h2>{v.carga}</h2>
-            <p>{[v.peso_t && `${miles(v.peso_t)} toneladas`, v.documento && `Remesa ${v.documento}`].filter(Boolean).join(". ")}</p>
+            <p>{[v.peso_t && `${miles(v.peso_t)} toneladas`, v.documento && `Remesa o manifiesto ${v.documento}`].filter(Boolean).join(". ")}</p>
             {v.notas && <p>{v.notas}</p>}
           </section>
 

@@ -1,5 +1,6 @@
 import { Antonio, Barlow } from "next/font/google";
 import { empresa } from "@/data/empresa";
+import Despierta from "@/component/despierta";
 import "./globals.css";
 
 const titulos = Antonio({ variable: "--font-titulos", subsets: ["latin"] });
@@ -19,10 +20,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${titulos.variable} ${texto.variable}`}>
       <head>
-        {/* Los televisores de 2020 y anteriores no conocen globalThis, y sin él nada en la página se mueve ni responde. */}
-        <script dangerouslySetInnerHTML={{ __html: "window.globalThis||(window.globalThis=window)" }} />
+        {/* Los televisores de 2020 y anteriores no conocen globalThis, y sin él nada en la página se mueve ni responde.
+            Y si alguien manda un formulario antes de que la página despierte, el navegador pondría lo escrito en la
+            dirección, con todo y clave: se detiene aquí y Despierta lo manda después. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.globalThis||(window.globalThis=window);window.addEventListener('submit',function(e){window.despierta||(e.preventDefault(),window.pendiente=e.target)},true)" }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<Despierta /></body>
     </html>
   );
 }

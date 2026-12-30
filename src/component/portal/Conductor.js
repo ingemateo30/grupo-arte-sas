@@ -111,7 +111,7 @@ function Datos({ viaje: v }) {
     <dl className="c-datos">
       <div><dt>Carga</dt><dd>{v.carga}{v.peso_t ? `, ${miles(v.peso_t)} toneladas` : ""}</dd></div>
       <div><dt>Camión</dt><dd><Placa>{v.vehiculo.placa}</Placa>{v.vehiculo.remolque ? ` con remolque ${v.vehiculo.remolque}` : ""}</dd></div>
-      <div><dt>Para</dt><dd>{v.empresa.nombre}{v.documento ? `, remesa ${v.documento}` : ""}</dd></div>
+      <div><dt>Para</dt><dd>{v.empresa.nombre}{v.documento ? `, remesa o manifiesto ${v.documento}` : ""}</dd></div>
       <div><dt>Ruta</dt><dd>{v.puntos.map((p) => ciudad(p.nombre)).join(", ")}{v.ruta_km ? `. ${miles(v.ruta_km)} km` : ""}</dd></div>
       <div><dt>Límite</dt><dd>{v.limite_kmh} km/h</dd></div>
       {v.notas && <div><dt>Notas</dt><dd>{v.notas}</dd></div>}

@@ -3,7 +3,10 @@ import { useEffect, useId, useState } from "react";
 import { llano } from "./formato";
 
 let lista = null;
-const traerLista = async () => (lista ||= (await import("@/data/municipios.json")).default.map(([nombre, dpto, lat, lng]) => ({ nombre, dpto, lat, lng, llano: llano(nombre), todo: llano(`${nombre} ${dpto}`) })));
+const traerLista = async () => (lista ||= (await import("@/data/municipios.json")).default.map(([nombre, dpto, lat, lng, codigo]) => ({ nombre, dpto, lat, lng, codigo, llano: llano(nombre), todo: llano(`${nombre} ${dpto}`) })));
+
+/** El municipio de un código del DANE. */
+export const municipio = async (codigo) => (await traerLista()).find((m) => m.codigo === codigo);
 
 function buscar(texto) {
   const t = llano(texto).replace(/,/g, " ").replace(/\s+/g, " ").trim();

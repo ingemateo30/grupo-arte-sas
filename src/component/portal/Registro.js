@@ -51,7 +51,7 @@ function Papeles({ de }) {
 }
 
 /** La clave temporal se ve una sola vez: de aquí sale el mensaje para mandársela a la persona. */
-function Entrega({ de, clave, alCerrar }) {
+export function Entrega({ de, clave, alCerrar }) {
   const texto = `Hola, ${de.nombre.split(" ")[0]}. Con esto entra a los viajes de Grupo Arte:\nhttps://www.grupoarte.co/ingreso\nUsuario: ${de.usuario}\nClave: ${clave}\nAl entrar, ponga una clave suya.`;
   const [copiado, setCopiado] = useState(false);
   return (

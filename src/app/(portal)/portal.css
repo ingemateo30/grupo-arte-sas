@@ -23,7 +23,7 @@
 
 /* Barra */
 .nav.barra nav { display: flex; position: static; flex-direction: row; gap: 28px; padding: 0; background: none; border: 0; font-size: 1rem; }
-.barra nav a[aria-current] { color: var(--rojo); box-shadow: 0 3px 0 var(--rojo); }
+.barra nav a[aria-current] { color: var(--rojo); background: linear-gradient(var(--rojo), var(--rojo)) 0 100% / 100% 3px no-repeat; }
 .barra-yo { max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #47596a; }
 .barra-salir { min-height: 44px; padding: 0 4px; font-weight: 600; cursor: pointer; }
 .barra-salir:hover { color: var(--rojo); }
@@ -179,7 +179,39 @@ legend { padding: 0 0 14px; font: 700 1.7rem/1.3 var(--titulos); color: var(--az
 .adjuntar li button { min-height: 40px; padding: 0 10px; color: #9c2534; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .adjuntar label:focus-within { outline: 3px solid var(--rojo); outline-offset: 3px; }
 
-.armado > form > header { margin-bottom: 0; }
+
+/* El manifiesto: con su número se llena el viaje. Lo que contesta el RNDC llega con un sello, como en el papel */
+.manifiesto { margin-top: 26px; padding: 22px 26px 26px; background: var(--niebla); border-top: 6px solid var(--rojo); border-radius: 6px; }
+.manifiesto-buscar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
+.manifiesto-buscar label { flex: 1 1 220px; }
+.manifiesto-buscar p { flex: 1 1 100%; }
+.manifiesto p a, .rndc p a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.manifiesto > .dos, .manifiesto > div ~ .manifiesto-buscar, .manifiesto > div > p { margin-top: 18px; }
+.manifiesto > .dos { padding-top: 20px; border-top: 2px solid var(--linea); }
+.manifiesto .acciones { margin-top: 0; }
+.manifiesto-pie { margin-top: 12px; font-size: 1rem; }
+.manifiesto-trajo { display: flex; align-items: center; gap: 14px 26px; margin-top: 22px; }
+.sello { flex: none; padding: 5px 15px 6px; border: 4px solid var(--rojo); border-radius: 8px; color: var(--rojo); font: 700 1.55rem/1.1 var(--titulos); text-align: center; text-transform: uppercase; transform: rotate(-4deg); animation: sellar .28s ease-in; }
+.sello span { display: block; font-size: 1.05rem; }
+.s-anulado, .s-cumplido { border-color: #111a20; color: #111a20; }
+@keyframes sellar { from { opacity: 0; transform: rotate(-4deg) scale(1.9); } }
+@media (prefers-reduced-motion: reduce) { .sello { animation: none; } }
+
+/* La cuenta del RNDC */
+.rndc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 40px 7vw; padding: 40px var(--lado) 0; }
+.rndc h1 + p { margin-top: 16px; font-size: 1.25rem; }
+.rndc p + p { margin-top: 12px; }
+.rndc form { padding: 30px; background: #fff; border: 2px solid var(--linea); border-top: 6px solid var(--rojo); border-radius: 6px; }
+.rndc .opciones { margin-top: 6px; }
+.rndc .opciones p { width: 100%; margin-top: 4px; }
+.rndc-pie { color: #47596a; }
+.rndc-estado { margin-top: 30px; padding-left: 40px; position: relative; scroll-margin: calc(var(--nav) + 20px) 0 20px; }
+.rndc-estado::before { content: ""; position: absolute; left: 0; top: 7px; width: 24px; height: 24px; border: 6px solid #7d919d; border-radius: 50%; background: #fff; }
+.rndc-estado strong { font: 700 clamp(1.5rem, 1.9vw, 2.1rem)/1.25 var(--titulos); }
+.r-bien::before { border-color: var(--azul); background: var(--azul); }
+.r-bien strong { color: var(--azul); }
+.r-mal::before { border-color: var(--rojo); }
+.r-mal strong { color: #9c2534; }
 .lugar-campo { position: relative; margin-bottom: 18px; }
 .lugar-campo ul { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; background: #fff; border: 2px solid var(--azul); border-top: 0; box-shadow: 0 14px 30px rgb(8 43 64 / .25); }
 .lugar-campo li { padding: 11px 14px; cursor: pointer; }
@@ -211,8 +243,9 @@ legend { padding: 0 0 14px; font: 700 1.7rem/1.3 var(--titulos); color: var(--az
 .registro section > h3 { margin-bottom: 10px; }
 .registro-ficha section form.dos { margin-top: 14px; padding: 20px; border-top-width: 2px; border-top-color: var(--linea); }
 .registro-ficha .acciones { margin-top: 6px; }
-.registro .entrega { margin-top: 0; padding: 30px; background: var(--azul); color: #fff; border-radius: 6px; }
-.registro .entrega h2 { color: #fff; }
+.portal .entrega { margin-top: 0; padding: 30px; background: var(--azul); color: #fff; border-radius: 6px; }
+.portal .entrega h2 { color: #fff; }
+.portal .manifiesto .entrega { margin-top: 20px; }
 .entrega pre { margin: 16px 0; padding: 18px; background: #fff; color: var(--tinta); border-radius: 6px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .entrega p { margin-top: 16px; }
 
@@ -284,7 +317,7 @@ legend { padding: 0 0 14px; font: 700 1.7rem/1.3 var(--titulos); color: var(--az
 @media (min-width: 620px) { .motivos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 @media (max-width: 1080px) {
-  .tablero, .tablero.detalle, .tablero.armado, .registro.abierto { grid-template-columns: minmax(0, 1fr); }
+  .tablero, .tablero.detalle, .tablero.armado, .registro.abierto, .rndc { grid-template-columns: minmax(0, 1fr); }
   .tablero-lista { padding-right: var(--lado); }
   .tablero > .mapa { position: relative; top: 0; order: -1; height: calc(46 * var(--vh)); border: 0; border-bottom: 3px solid var(--rojo); }
   .registro-ficha { position: static; order: -1; margin-bottom: 40px; }
@@ -306,11 +339,35 @@ legend { padding: 0 0 14px; font: 700 1.7rem/1.3 var(--titulos); color: var(--az
   .quien, .dos, .tres { grid-template-columns: minmax(0, 1fr); }
   .registro-lista li button { grid-template-columns: minmax(0, 1fr) auto; }
   .registro-lista li button > :last-child { grid-column: 1 / -1; }
-  .registro-ficha form.dos, .registro .entrega { padding: 22px 18px; }
+  .registro-ficha form.dos, .portal .entrega, .rndc form, .manifiesto { padding: 22px 18px; }
   .ingreso { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: 34px; padding-bottom: 210px; }
   .portal .ingreso h1 { font-size: clamp(2.7rem, 13vw, 5rem); }
   .ingreso-titulo p { margin-top: 10px; font-size: 1.1rem; }
   .ingreso form { justify-self: stretch; max-width: none; padding: 26px 22px; }
   .camion-quieto { height: 84px; }
   .camion-quieto img { bottom: 32px; }
+}
+
+/* Los navegadores que no conocen clamp descartan la regla entera (ver globals.css): medidas parecidas, sin topes */
+@supports not (width: max(1px, 2px)) {
+  .portal h1 { font-size: calc(1.5rem + 1.7vw); }
+  .portal h2 { font-size: 1.8rem; }
+  .espera, .registro { padding: 40px var(--lado) 90px; }
+  .tablero-lista { padding: 40px 3.4vw 90px var(--lado); }
+  .ficha h2 { font-size: 1.9rem; }
+  .ficha-estado strong, .rndc-estado strong { font: 700 1.7rem/1.25 var(--titulos); }
+  .portal .alerta h3 { font-size: 1.5rem; }
+  .portal .a-peligro h3 { font-size: 2.4rem; }
+  .portal .ingreso h1 { font-size: calc(1.9rem + 4.4vw); }
+  .portal .c-inicio h1, .portal .c-parada h1 { font-size: 2.6rem; }
+  .portal .c-numero h1 { font-size: 2rem; }
+  .c-numero svg { height: 340px; }
+  .camion-quieto img { width: 40vw; }
+  .senal { width: 27vw; max-width: 104px; }
+  /* ni gap entre elementos en fila */
+  .alerta-acciones > * + * { margin-left: 24px; }
+  .casilla input, .manifiesto-buscar label { margin-right: 14px; }
+  .manifiesto-trajo .sello { margin-right: 24px; }
+  .tablero-lista > header h1 { margin: 0 24px 16px 0; }
+  @media (max-width: 860px) { .camion-quieto img { width: 74vw; } }
 }

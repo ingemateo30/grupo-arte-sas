@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { psi } from "./psi";
 
 const ENLACES = {
-  oficina: [["Viajes", "/oficina"], ["Nuevo viaje", "/viajes/nuevo"], ["Registro", "/oficina/registro"]],
+  oficina: [["Viajes", "/oficina"], ["Nuevo viaje", "/viajes/nuevo"], ["Registro", "/oficina/registro"], ["RNDC", "/oficina/rndc"]],
   empresa: [["Sus viajes", "/empresa"]],
   conductor: [["Su viaje", "/conductor"]],
 };
