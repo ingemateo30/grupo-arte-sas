@@ -182,11 +182,17 @@ p { max-width: 58ch; text-wrap: pretty; }
 .nosotros-texto h2 { color: var(--azul); }
 .nosotros-texto h2 + p { margin-top: 18px; font-size: 1.25rem; }
 .nosotros-texto h3 { margin: 22px 0 4px; color: var(--rojo); }
-.clientes { padding: clamp(56px, 6vw, 92px) var(--lado); background: var(--niebla); }
+.clientes { padding: clamp(56px, 6vw, 92px) var(--lado); }
 .clientes h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
-.clientes ul { display: flex; flex-wrap: wrap; align-items: center; margin-top: 18px; font: 700 clamp(2rem, 5.2vw, 6rem)/1.26 var(--titulos); color: var(--azul); }
-.clientes li { display: flex; align-items: center; }
-.clientes li:not(:last-child)::after { content: ""; flex: none; width: 1em; height: .09em; margin: 0 .34em; background: var(--rojo); }
+/* --k es la centésima parte del ancho. La línea roja va de logo en logo, como la ruta de un viaje */
+.logos { --k: 1vw; display: flex; flex-wrap: wrap; align-items: center; margin: var(--k) calc(-2 * var(--k)) 0 0; font: 700 calc(5.2 * var(--k))/1.26 var(--titulos); color: var(--azul); }
+.logos li { display: flex; flex: 1 0 auto; align-items: center; padding: calc(1.7 * var(--k)) 0; }
+.logos li::after { content: ""; flex: 1; min-width: calc(3 * var(--k)); height: calc(.36 * var(--k)); margin: 0 calc(2 * var(--k)); background: var(--rojo); }
+.logos li:last-child { flex: none; margin-right: calc(2 * var(--k)); }
+.logos li:last-child::after { display: none; }
+.logos img { width: calc(var(--r) * 12 * var(--k)); max-width: none; height: auto; }
+/* En el último trecho va rodando la mula de Grupo Arte: sus llantas pisan la línea */
+.logos li:nth-last-child(2)::after { height: calc(5.8 * var(--k)); background: url("/mula-chica.webp") 50% 100% / auto 100% no-repeat, linear-gradient(var(--rojo), var(--rojo)) 0 100% / 100% calc(.36 * var(--k)) no-repeat; transform: translateY(calc(-50% + .18 * var(--k))); }
 
 /* Sostenibilidad */
 .sol { position: relative; display: grid; align-items: end; justify-items: end; min-height: min(56vw, 860px); }
@@ -382,11 +388,10 @@ p { max-width: 58ch; text-wrap: pretty; }
 .p-pasos h3 { color: var(--azul); font-size: 6cqw; }
 .p-pasos li p { margin-top: 1cqw; }
 
-.p-blanca.p-respaldo > img { width: 100%; height: 45cqw; max-width: none; margin: 0; object-fit: cover; }
+.p-blanca.p-respaldo > img { width: 100%; height: 55cqw; max-width: none; margin: 0; object-fit: cover; }
 .p-respaldo > h2 { margin-top: 5cqw; font-size: 8cqw; padding-bottom: 2.4cqw; }
 .p-blanca.p-respaldo > p { margin-top: 2.6cqw; }
-.p-respaldo ul { margin-top: 1cqw; }
-.p-respaldo li { padding: 1.2cqw 0; border-bottom: .25cqw solid #a9b8c1; font: 700 4.1cqw/1.3 var(--titulos); color: var(--azul); }
+.p-respaldo > .logos { --k: .91cqw; margin: 2cqw 7.2cqw 0 9cqw; }
 
 .p-contacto { background: var(--rojo); color: #fff; }
 .p-contacto .p-letra { position: absolute; height: 158cqw; right: -24cqw; top: -8cqw; color: #a13341; }
@@ -516,9 +521,10 @@ p { max-width: 58ch; text-wrap: pretty; }
   .nosotros, .folleto, .cotizar { grid-template-columns: minmax(0, 1fr); }
   .nosotros-foto { min-height: 0; height: 75vw; }
   .nosotros-texto { padding-left: var(--lado); }
-  .clientes li { width: 100%; padding: 9px 0; }
-  .clientes li + li { border-top: 3px solid var(--rojo); }
-  .clientes li:not(:last-child)::after { display: none; }
+  .clientes .logos { --k: 2.9vw; margin-right: 0; }
+  .clientes .logos li { width: 100%; margin: 0; padding: 22px 0; }
+  .clientes .logos li + li { border-top: 3px solid var(--rojo); }
+  .clientes .logos li::after { display: none; }
   .sol { display: block; }
   .sol img { position: static; height: 80vw; }
   .sol > div { width: auto; margin: -56px 0 0 9vw; padding: 36px 24px 48px 40px; border-radius: 70px 0 0 0; }
@@ -588,7 +594,6 @@ p { max-width: 58ch; text-wrap: pretty; }
   .carpa { padding-top: calc(16px + 2.4vw); }
   .nosotros-texto { padding: calc(30px + 3vw) var(--lado); }
   .clientes h2 { font-size: 2.2rem; }
-  .clientes ul { font: 700 calc(1rem + 4.2vw)/1.26 var(--titulos); }
   .visor h1 { font-size: 2.6rem; }
   .vinculo h1 { font-size: calc(1.3rem + 2.8vw); }
   .sin-via h1 { font-size: calc(1.8rem + 4.4vw); }

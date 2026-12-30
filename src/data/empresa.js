@@ -63,12 +63,13 @@ export const paradas = [
   { titulo: "Entregamos sin papeleo", texto: "Trámites digitales y factura electrónica al cerrar el viaje.", foto: "/s3.jpg", foco: "89%", alt: "Teléfono con la ruta de un camión en el mapa" },
 ];
 
+// Cada logo va en public/clientes, recortado al ras y con el fondo transparente. El que no tiene sale con el nombre escrito
 export const clientes = [
-  "Agropecuaria Aliar",
-  "Cerámicas Italia",
-  "Sotrasur",
-  "Metalteco",
-  "Colombiana de Cereales y Granos",
+  { nombre: "Agropecuaria Aliar", logo: "aliar.png", ancho: 680, alto: 234 },
+  { nombre: "Cerámica Italia", logo: "ceramica-italia.png", ancho: 680, alto: 237 },
+  { nombre: "Metalteco", logo: "metalteco.png", ancho: 600, alto: 254 },
+  { nombre: "Colcerygran, Colombiana de Cereales y Granos", logo: "colcerygran.png", ancho: 920, alto: 157 },
+  { nombre: "Sotrasur" },
 ];
 
 export const enlaceWhatsapp = (mensaje) =>

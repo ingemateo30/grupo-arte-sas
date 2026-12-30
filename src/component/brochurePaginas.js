@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Escena from "./escena";
 import LetraA from "./letraA";
-import { cargas, cifras, clientes, empresa, enlaceWhatsapp, hacemos, paradas } from "@/data/empresa";
+import Clientes from "./clientes";
+import { cargas, cifras, empresa, enlaceWhatsapp, hacemos, paradas } from "@/data/empresa";
 
 // Las páginas se miden en cqw: se ven igual en el visor, en el móvil y en el PDF.
 export const Portada = () => (
@@ -63,7 +64,7 @@ const Respaldo = () => (
     <h2>Una sede que trabaja con sol</h2>
     <p>Paneles solares en la sede principal, trámites digitales y factura electrónica para reducir emisiones y papel.</p>
     <h3>Ya viajan con nosotros</h3>
-    <ul>{clientes.map((c) => <li key={c}>{c}</li>)}</ul>
+    <Clientes />
   </article>
 );
 

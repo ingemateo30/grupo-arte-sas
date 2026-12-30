@@ -11,7 +11,8 @@ import Cotizador from "@/component/cotizador";
 import Pie from "@/component/pie";
 import Caravana from "@/component/caravana";
 import { Portada, QuienesSomos } from "@/component/brochurePaginas";
-import { clientes, empresa } from "@/data/empresa";
+import Clientes from "@/component/clientes";
+import { empresa } from "@/data/empresa";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -94,7 +95,7 @@ export default function Home() {
 
         <section className="clientes">
           <h2>Empresas que ya viajan con nosotros</h2>
-          <ul>{clientes.map((c) => <li key={c}>{c}</li>)}</ul>
+          <Clientes />
         </section>
 
         <section id="sostenibilidad" className="sol">
